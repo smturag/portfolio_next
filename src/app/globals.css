@@ -67,6 +67,9 @@
   --grid-line: rgb(255 255 255 / 3.2%);
   --grain-opacity: 0.035;
   --portrait-overlay: rgb(0 0 0 / 72%);
+  /* Globe dots are painted on canvas, so these are bare channels. */
+  --globe-dot: 138 155 255;
+  --globe-halo: 79 98 224;
 
   /* Elevation */
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
@@ -118,6 +121,8 @@
   --grid-line: rgb(28 29 33 / 4%);
   --grain-opacity: 0.02;
   --portrait-overlay: rgb(10 10 12 / 62%);
+  --globe-dot: 63 80 194;
+  --globe-halo: 79 98 224;
 
   --shadow-sm: 0 1px 2px rgb(28 29 33 / 6%);
   --shadow-md: 0 10px 30px -14px rgb(28 29 33 / 18%);
@@ -537,5 +542,62 @@
   .section {
     padding-block: 1.5rem;
     break-inside: avoid;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Hero globe cursor
+
+   The globe replaces the pointer with its own lens ring, but only where a
+   real pointer exists — the data attribute is set by the component once it
+   has checked, so touch and reduced-motion visitors keep the system cursor.
+   --------------------------------------------------------------------------- */
+
+[data-globe-cursor='on'],
+[data-globe-cursor='on'] a,
+[data-globe-cursor='on'] button {
+  cursor: none;
+}
+
+[data-globe-ring] {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--a9) 55%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--a9) 16%, transparent) 0%,
+    transparent 62%
+  );
+  backdrop-filter: blur(1px);
+  transition:
+    opacity 300ms var(--ease-brand),
+    width 260ms var(--ease-brand),
+    height 260ms var(--ease-brand),
+    border-color 260ms var(--ease-brand);
+}
+
+[data-globe-ring]::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--a11);
+  transform: translate(-50%, -50%);
+  content: '';
+}
+
+/* Over a link or a button the ring tightens onto the pointer. */
+[data-globe-ring][data-interactive='true'] {
+  border-color: color-mix(in srgb, var(--a9) 90%, transparent);
+  background: color-mix(in srgb, var(--a9) 22%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-globe-ring] {
+    display: none;
   }
 }
