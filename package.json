@@ -36,7 +36,7 @@
     "verify": "npm run validate:data && npm run format:check && npm run lint && npm run build"
   },
   "dependencies": {
-    "@vercel/blob": "^2.5.0",
+    "@vercel/blob": "^2.9.0",
     "framer-motion": "^12.42.2",
     "next": "^14.2.35",
     "react": "18.2.0",
