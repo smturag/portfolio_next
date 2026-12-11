@@ -17,6 +17,7 @@ export const NAV_SECTIONS = [
   { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
   { id: 'experience', label: 'Experience' },
+  { id: 'stack', label: 'Stack' },
   { id: 'work', label: 'Work' },
   { id: 'contact', label: 'Contact' },
 ];

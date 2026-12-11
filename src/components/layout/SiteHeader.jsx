@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Icon from '@/components/ui/Icon';
 import ThemeToggle from './ThemeToggle';
+import ScrollProgress from './ScrollProgress';
 import { NAV_SECTIONS } from '@/lib/siteConfig';
 import styles from './SiteHeader.module.css';
 
@@ -133,6 +134,8 @@ export default function SiteHeader({ brandName = 'Portfolio', resumeUrl }) {
             </button>
           </div>
         </div>
+
+        <ScrollProgress />
       </header>
 
       <div

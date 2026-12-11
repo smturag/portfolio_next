@@ -37,9 +37,9 @@ admin panel that edits the live site without a redeploy.
 
 ## What this is
 
-A single-page portfolio — hero, about, services, experience, work and contact —
-rendered on the server from one JSON document, with an authenticated admin area
-for editing that document in place.
+A single-page portfolio — hero, about, services, experience, stack, work and
+contact — rendered on the server from one JSON document, with an authenticated
+admin area for editing that document in place.
 
 Three ideas shape the codebase:
 
@@ -63,7 +63,11 @@ Three ideas shape the codebase:
 - Fluid type and spacing scale — one layout from 320px to ultrawide, no
   breakpoint cliffs
 - Scroll-spy navigation, a full-screen mobile drawer, and a skip link
-- Project grid with tag filtering derived from the data
+- Project grid with tag filtering derived from the data, and generated cover
+  art for any project without a screenshot — a unique abstract cover per
+  project, drawn from its title and tags
+- Categorised technical stack, grouped from the data rather than hand-laid-out
+- Draft projects: entries stay out of the HTML entirely until published
 - Keyboard accessible throughout, with visible focus and `prefers-reduced-motion`
   honoured by every animation
 - Zero UI dependencies: icons are inline SVG, the role rotator and marquee are
@@ -160,7 +164,7 @@ admin area needs the first three.
     │       ├── portfolio/     # GET content · PUT content (authenticated)
     │       └── upload/        # authenticated, validated file upload
     ├── components/
-    │   ├── layout/            # SiteHeader · SiteFooter · ThemeToggle · ThemeScript
+    │   ├── layout/            # SiteHeader · SiteFooter · ThemeToggle · ThemeScript · ScrollProgress
     │   ├── sections/          # Hero · About · Services · Experience · Projects · Contact
     │   ├── ui/                # Icon · Reveal · SectionHeading · RoleRotator · Marquee
     │   └── admin/             # Field · Repeater · UploadField
@@ -186,6 +190,16 @@ Each component sits beside its own `.module.css`.
 | `skills`       | array  | The stack list and the hero marquee                               |
 | `projects`     | array  | The project grid; the first entry is featured                     |
 
+Two fields are worth calling out:
+
+- **`skills[].category`** groups the stack section. Add a new category simply by
+  typing it on a skill; the section picks it up and orders groups as the data
+  does.
+- **`projects[].draft`** keeps an entry out of the live site. Drafts are
+  filtered on the server, so an unpublished project never appears in the page
+  source. A project also stays hidden until it has both a title and a
+  description.
+
 Every array entry needs a unique `id` — it is the React key. The validator
 enforces this:
 
@@ -202,6 +216,9 @@ build before a bad edit can reach the site.
 2. Edit any tab — Profile, Site copy, Services, Experience, Education, Skills,
    Projects.
 3. Press **Save changes**. The live site reflects them on the next request.
+
+New projects start as drafts. Fill in the title and description, then flip
+**Published** to put one on the site.
 
 File uploads apply immediately and update the matching field for you, so a new
 résumé or portrait needs no separate save.

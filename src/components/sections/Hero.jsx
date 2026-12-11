@@ -64,7 +64,7 @@ export default function Hero({ personal = {}, siteSettings = {}, stats = [], ski
         </div>
 
         <Reveal delay={0.14} className={styles.portraitWrap}>
-          <div className={styles.portrait}>
+          <figure className={styles.portrait}>
             {personal.avatar ? (
               <Image
                 src={personal.avatar}
@@ -78,7 +78,12 @@ export default function Hero({ personal = {}, siteSettings = {}, stats = [], ski
             ) : null}
             <span className={styles.corner} data-corner="tl" aria-hidden="true" />
             <span className={styles.corner} data-corner="br" aria-hidden="true" />
-          </div>
+
+            <figcaption className={styles.caption}>
+              <span className={styles.captionName}>{personal.name}</span>
+              <span className={styles.captionRole}>{personal.titles?.[0]}</span>
+            </figcaption>
+          </figure>
 
           <ul className={styles.meta}>
             {personal.location ? (
@@ -98,6 +103,11 @@ export default function Hero({ personal = {}, siteSettings = {}, stats = [], ski
           </ul>
         </Reveal>
       </div>
+
+      <a href="#about" className={styles.scrollCue}>
+        <span className={styles.scrollCueLine} aria-hidden="true" />
+        Scroll
+      </a>
 
       <Marquee items={skills} label="Core technologies" />
     </section>

@@ -162,9 +162,20 @@
   gap: var(--space-4);
 }
 
+.rows3 {
+  display: grid;
+  gap: var(--space-4);
+}
+
 @media (min-width: 42rem) {
   .rows2 {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 56rem) {
+  .rows3 {
+    grid-template-columns: 1.4fr 1fr 1fr;
   }
 }
 
@@ -262,6 +273,81 @@
   border-radius: var(--r-md);
   text-align: center;
   font-size: var(--step--1);
+  color: var(--fg-subtle);
+}
+
+/* --- toggle -------------------------------------------------------------- */
+.toggleRow {
+  display: flex;
+}
+
+.toggleInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+
+.toggleTrack {
+  position: relative;
+  width: 2.5rem;
+  height: 1.4rem;
+  flex: none;
+  border: 1px solid var(--line-bold);
+  border-radius: var(--r-pill);
+  background: var(--bg-sunken);
+  transition:
+    background-color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
+}
+
+.toggleThumb {
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: var(--fg-subtle);
+  transition:
+    translate var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease);
+}
+
+.toggleInput:checked + .toggle .toggleTrack {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.toggleInput:checked + .toggle .toggleThumb {
+  translate: 1.1rem 0;
+  background: var(--accent);
+}
+
+.toggleInput:focus-visible + .toggle .toggleTrack {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.toggleText {
+  display: flex;
+  flex-direction: column;
+}
+
+.toggleLabel {
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+.toggleHint {
+  font-size: var(--step--2);
   color: var(--fg-subtle);
 }
 

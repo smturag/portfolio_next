@@ -1,0 +1,91 @@
+.cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(var(--angle, 35deg), var(--cover-from) 0%, var(--cover-to) 100%);
+  --cover-from: color-mix(in srgb, var(--accent) 14%, var(--bg-sunken));
+  --cover-to: var(--bg-sunken);
+}
+
+.cover[data-shade='1'] {
+  --cover-from: color-mix(in srgb, var(--accent) 22%, var(--bg-sunken));
+  --cover-to: color-mix(in srgb, var(--fg) 4%, var(--bg-sunken));
+}
+
+.cover[data-shade='2'] {
+  --cover-from: var(--bg-sunken);
+  --cover-to: color-mix(in srgb, var(--accent) 18%, var(--bg-sunken));
+}
+
+/* --- generated line work ------------------------------------------------- */
+.pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.6;
+  opacity: 0.3;
+  transition:
+    opacity var(--t-slow) var(--ease),
+    scale var(--t-slow) var(--ease);
+}
+
+.pattern circle,
+.pattern ellipse,
+.pattern line,
+.pattern path {
+  vector-effect: non-scaling-stroke;
+}
+
+.pattern rect {
+  fill: var(--accent);
+  stroke: none;
+  opacity: 0.55;
+}
+
+/* `card-hover` is set by the card that hosts this cover, so the line work
+   reacts to a hover anywhere on the card, not just over the artwork. */
+:global(.card-hover):hover .pattern {
+  opacity: 0.45;
+  scale: 1.06;
+}
+
+/* --- wordmark ------------------------------------------------------------ */
+.glyph {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 11vw, 6rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--fg) 42%, transparent);
+  user-select: none;
+}
+
+/* --- footer strip -------------------------------------------------------- */
+.meta {
+  position: absolute;
+  inset: auto var(--space-4) var(--space-4) var(--space-4);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--fg-subtle);
+}
+
+.index {
+  color: var(--accent);
+}
+
+.tags {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

@@ -6,6 +6,7 @@ import Icon from '@/components/ui/Icon';
 import Field from '@/components/admin/Field';
 import Repeater from '@/components/admin/Repeater';
 import UploadField from '@/components/admin/UploadField';
+import Toggle from '@/components/admin/Toggle';
 import styles from '@/components/admin/Admin.module.css';
 
 const TABS = [
@@ -143,6 +144,12 @@ export default function AdminPage() {
     router.replace('/login');
     router.refresh();
   };
+
+  // Categories already in use, offered as autocomplete on the skill editor.
+  const categories = useMemo(
+    () => [...new Set((data?.skills ?? []).map((s) => s.category).filter(Boolean))],
+    [data]
+  );
 
   const counts = useMemo(() => {
     if (!data) return {};
@@ -666,18 +673,34 @@ export default function AdminPage() {
             <Repeater
               items={data.skills ?? []}
               onChange={(next) => set('skills', next)}
-              createItem={() => ({ id: newId('sk'), name: '', level: 'Advanced' })}
-              itemLabel={(item) => item.name}
-              addLabel="Add a skill"
-              emptyLabel="No skills yet."
+              createItem={() => ({
+                id: newId('sk'),
+                name: '',
+                category: categories[0] ?? 'Backend',
+                level: '',
+              })}
+              itemLabel={(item) => [item.category, item.name].filter(Boolean).join(' / ')}
+              addLabel="Add a technology"
+              emptyLabel="No technologies yet."
               renderItem={(item, patch) => (
-                <div className={styles.rows2}>
-                  <Field label="Skill" value={item.name} onChange={(v) => patch({ name: v })} />
+                <div className={styles.rows3}>
                   <Field
-                    label="Level"
+                    label="Technology"
+                    value={item.name}
+                    onChange={(v) => patch({ name: v })}
+                  />
+                  <Field
+                    label="Category"
+                    value={item.category}
+                    onChange={(v) => patch({ category: v })}
+                    list="stack-categories"
+                    hint="Groups the stack section."
+                  />
+                  <Field
+                    label="Level (optional)"
                     value={item.level}
                     onChange={(v) => patch({ level: v })}
-                    hint="Expert and Specialist are highlighted in the accent colour."
+                    hint="Expert and Specialist get the accent dot."
                   />
                 </div>
               )}
@@ -700,7 +723,9 @@ export default function AdminPage() {
                 <Icon name="globe" size="1rem" />
                 Projects
               </h2>
-              <p className={styles.groupHint}>The first project is shown as the featured card.</p>
+              <p className={styles.groupHint}>
+                The first published project is the featured card. Drafts stay hidden.
+              </p>
             </header>
 
             <Repeater
@@ -713,23 +738,31 @@ export default function AdminPage() {
                 tags: [],
                 image: '',
                 link: '',
+                draft: true,
               })}
-              itemLabel={(item) => item.title ?? item.name}
+              itemLabel={(item) => `${item.title || 'Untitled'}${item.draft ? '  — draft' : ''}`}
               addLabel="Add a project"
               emptyLabel="No projects yet."
               renderItem={(item, patch) => (
                 <>
+                  <Toggle
+                    label="Published"
+                    description={
+                      item.draft
+                        ? 'Draft — hidden from the live site.'
+                        : 'Visible on the live site.'
+                    }
+                    checked={!item.draft}
+                    onChange={(on) => patch({ draft: !on })}
+                  />
+
                   <div className={styles.rows2}>
-                    <Field
-                      label="Title"
-                      value={item.title ?? item.name}
-                      onChange={(v) => patch({ title: v, name: v })}
-                    />
+                    <Field label="Title" value={item.title} onChange={(v) => patch({ title: v })} />
                     <Field
                       label="Live URL"
                       type="url"
-                      value={item.link ?? item.url}
-                      onChange={(v) => patch({ link: v, url: v })}
+                      value={item.link}
+                      onChange={(v) => patch({ link: v })}
                     />
                   </div>
 
@@ -743,8 +776,8 @@ export default function AdminPage() {
 
                   <Field
                     label="Tags"
-                    value={toCsv(item.tags ?? item.technologies)}
-                    onChange={(v) => patch({ tags: fromCsv(v), technologies: fromCsv(v) })}
+                    value={toCsv(item.tags)}
+                    onChange={(v) => patch({ tags: fromCsv(v) })}
                     hint="Comma separated. Tags used by more than one project become filters."
                   />
 
@@ -754,7 +787,7 @@ export default function AdminPage() {
                     onChange={(url) => patch({ image: url })}
                     uploadType="project"
                     accept="image/*"
-                    hint="16:10 works best."
+                    hint="Optional — 16:10 works best. Left empty, the site generates cover art from the title."
                     onStatus={showStatus}
                   />
                 </>

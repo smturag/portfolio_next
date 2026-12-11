@@ -3,9 +3,6 @@ import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
 import styles from './Experience.module.css';
 
-/** Levels that get the accent treatment in the stack list. */
-const STRONG_LEVELS = new Set(['expert', 'specialist']);
-
 function splitTechnologies(value) {
   if (Array.isArray(value)) return value.filter(Boolean);
   return String(value ?? '')
@@ -14,8 +11,8 @@ function splitTechnologies(value) {
     .filter(Boolean);
 }
 
-export default function Experience({ experience = [], skills = [], siteSettings = {} }) {
-  if (experience.length === 0 && skills.length === 0) return null;
+export default function Experience({ experience = [], siteSettings = {} }) {
+  if (experience.length === 0) return null;
 
   return (
     <section id="experience" className="section">
@@ -120,29 +117,6 @@ export default function Experience({ experience = [], skills = [], siteSettings 
               );
             })}
           </ol>
-        ) : null}
-
-        {skills.length > 0 ? (
-          <Reveal className={styles.stack}>
-            <h3 className={styles.stackTitle}>
-              <Icon name="terminal" size="0.95rem" />
-              Technical stack
-            </h3>
-
-            <ul className={styles.stackList}>
-              {skills.map((skill) => {
-                const strong = STRONG_LEVELS.has(String(skill.level ?? '').toLowerCase());
-                return (
-                  <li key={skill.id} className={styles.skill}>
-                    <span className={styles.skillName}>{skill.name}</span>
-                    {skill.level ? (
-                      <span className={`chip ${strong ? 'chip--accent' : ''}`}>{skill.level}</span>
-                    ) : null}
-                  </li>
-                );
-              })}
-            </ul>
-          </Reveal>
         ) : null}
       </div>
     </section>

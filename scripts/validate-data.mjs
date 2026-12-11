@@ -116,7 +116,11 @@ requireArrayOf(data, 'services', '', ['title', 'description'], { itemLabel: 'ser
 requireArrayOf(data, 'education', '', ['year', 'background', 'institute'], {
   itemLabel: 'education',
 });
-requireArrayOf(data, 'skills', '', ['name'], { itemLabel: 'skills' });
+const skills = requireArrayOf(data, 'skills', '', ['name', 'category'], { itemLabel: 'skills' });
+const categories = new Set(skills.map((skill) => skill.category).filter(Boolean));
+if (skills.length > 0 && categories.size === 1) {
+  warnings.push('every skill shares one category — the stack section will render a single column');
+}
 
 const experience = requireArrayOf(data, 'experience', '', ['title', 'company'], {
   itemLabel: 'experience',
@@ -139,9 +143,18 @@ experience.forEach((job, i) => {
   }
 });
 
-const projects = requireArrayOf(data, 'projects', '', ['title', 'description'], {
-  itemLabel: 'projects',
-});
+// Draft projects are placeholders the owner has not filled in yet; they are
+// hidden from the live site, so they are exempt from the content checks.
+const allProjects = Array.isArray(data.projects) ? data.projects : [];
+const drafts = allProjects.filter((proj) => proj?.draft);
+const projects = requireArrayOf(
+  { projects: allProjects.filter((proj) => !proj?.draft) },
+  'projects',
+  '',
+  ['title', 'description'],
+  { itemLabel: 'projects' }
+);
+if (!Array.isArray(data.projects)) errors.push('projects must be an array');
 projects.forEach((proj, i) => {
   const at = `projects[${i}]`;
   checkUrl(proj.link, `${at}.link`);
@@ -168,7 +181,7 @@ const counts = [
   `${data.experience?.length ?? 0} roles`,
   `${data.education?.length ?? 0} education entries`,
   `${data.skills?.length ?? 0} skills`,
-  `${data.projects?.length ?? 0} projects`,
+  `${projects.length} projects${drafts.length ? ` (+${drafts.length} draft)` : ''}`,
 ].join(', ');
 
 console.log(

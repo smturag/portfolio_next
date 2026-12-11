@@ -66,6 +66,12 @@ export default function SiteFooter({ siteSettings = {}, personal = {} }) {
         </div>
       </div>
 
+      {/* An oversized wordmark closing the page — decorative, so it is hidden
+          from assistive tech; the name is already in the identity block. */}
+      <div className={styles.wordmarkWrap} aria-hidden="true">
+        <span className={styles.wordmark}>{siteSettings.brandName ?? personal.name}</span>
+      </div>
+
       <div className={`shell ${styles.baseline}`}>
         <p className={styles.copyright}>
           {siteSettings.footerText ?? `© ${new Date().getFullYear()} ${personal.name ?? ''}`}

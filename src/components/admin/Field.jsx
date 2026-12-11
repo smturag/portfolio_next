@@ -17,6 +17,7 @@ export default function Field({
   rows = 4,
   disabled = false,
   required = false,
+  list,
 }) {
   const id = useId();
   const shared = {
@@ -34,7 +35,11 @@ export default function Field({
       <label className="field__label" htmlFor={id}>
         {label}
       </label>
-      {multiline ? <textarea {...shared} rows={rows} /> : <input {...shared} type={type} />}
+      {multiline ? (
+        <textarea {...shared} rows={rows} />
+      ) : (
+        <input {...shared} type={type} list={list} />
+      )}
       {hint ? <p className="field__hint">{hint}</p> : null}
     </div>
   );

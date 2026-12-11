@@ -1,0 +1,118 @@
+.grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* --- one category -------------------------------------------------------- */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  transition:
+    border-color var(--t-base) var(--ease),
+    background-color var(--t-base) var(--ease);
+}
+
+.group:hover {
+  border-color: var(--line-bold);
+  background: var(--surface-hover);
+}
+
+.groupHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.groupIcon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.groupTitle {
+  flex: 1;
+  font-size: var(--step-0);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.groupCount {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--fg-subtle);
+}
+
+/* --- technologies -------------------------------------------------------- */
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block: 0.4rem;
+  font-size: var(--step--1);
+  color: var(--fg-muted);
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--line-bold);
+  translate: 0 -0.2em;
+}
+
+.item[data-strong] .dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.name {
+  flex: 1;
+  color: var(--fg);
+}
+
+.item[data-strong] .name {
+  font-weight: 500;
+}
+
+.level {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--fg-subtle);
+}
+
+.item[data-strong] .level {
+  color: var(--accent);
+}
+
+/* --- breakpoints --------------------------------------------------------- */
+@media (min-width: 40rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 68rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

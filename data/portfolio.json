@@ -7,7 +7,7 @@
     "servicesSubtitle": "What I Do",
     "servicesTitle": "Specialized Engineering Services",
     "resumeSubtitle": "Career & Summary",
-    "resumeTitle": "Work Experience & Tech Stack",
+    "resumeTitle": "Work Experience & Shipped Systems",
     "projectsSubtitle": "Live Showcase",
     "projectsTitle": "Featured Projects & Live Systems",
     "footerText": "© 2026 S M Turag. Designed and engineered from scratch.",
@@ -170,43 +170,128 @@
   "skills": [
     {
       "id": "sk-1",
-      "name": "Laravel & PHP OOP",
-      "level": "Expert"
+      "name": "React.js",
+      "category": "Frontend",
+      "level": "Advanced"
     },
     {
       "id": "sk-2",
-      "name": "React.js & Next.js",
-      "level": "Advanced"
+      "name": "Next.js",
+      "category": "Frontend"
     },
     {
       "id": "sk-3",
-      "name": "Node.js & Express",
-      "level": "Advanced"
+      "name": "Tailwind CSS",
+      "category": "Frontend"
     },
     {
       "id": "sk-4",
-      "name": "React Native & Flutter",
-      "level": "Advanced"
+      "name": "Bootstrap",
+      "category": "Frontend"
     },
     {
       "id": "sk-5",
-      "name": "Socket.IO & WebRTC",
-      "level": "Specialist"
+      "name": "Responsive UI",
+      "category": "Frontend"
     },
     {
       "id": "sk-6",
-      "name": "MySQL / PostgreSQL / MongoDB",
+      "name": "Laravel",
+      "category": "Backend",
       "level": "Expert"
     },
     {
       "id": "sk-7",
-      "name": "Git, GitHub & Postman",
-      "level": "Proficient"
+      "name": "PHP (OOP)",
+      "category": "Backend",
+      "level": "Expert"
     },
     {
       "id": "sk-8",
-      "name": "Docker & Server Management",
+      "name": "Node.js",
+      "category": "Backend",
+      "level": "Advanced"
+    },
+    {
+      "id": "sk-9",
+      "name": "Express",
+      "category": "Backend"
+    },
+    {
+      "id": "sk-10",
+      "name": "REST APIs",
+      "category": "Backend"
+    },
+    {
+      "id": "sk-11",
+      "name": "React Native",
+      "category": "Mobile",
+      "level": "Advanced"
+    },
+    {
+      "id": "sk-12",
+      "name": "Flutter",
+      "category": "Mobile",
+      "level": "Advanced"
+    },
+    {
+      "id": "sk-13",
+      "name": "Socket.IO",
+      "category": "Real-time",
+      "level": "Specialist"
+    },
+    {
+      "id": "sk-14",
+      "name": "WebRTC",
+      "category": "Real-time",
+      "level": "Specialist"
+    },
+    {
+      "id": "sk-15",
+      "name": "MySQL",
+      "category": "Databases",
+      "level": "Expert"
+    },
+    {
+      "id": "sk-16",
+      "name": "PostgreSQL",
+      "category": "Databases",
+      "level": "Expert"
+    },
+    {
+      "id": "sk-17",
+      "name": "MongoDB",
+      "category": "Databases",
+      "level": "Expert"
+    },
+    {
+      "id": "sk-18",
+      "name": "Redis",
+      "category": "Databases"
+    },
+    {
+      "id": "sk-19",
+      "name": "Docker",
+      "category": "DevOps & tooling",
       "level": "Experienced"
+    },
+    {
+      "id": "sk-20",
+      "name": "Linux servers",
+      "category": "DevOps & tooling",
+      "level": "Experienced"
+    },
+    {
+      "id": "sk-21",
+      "name": "Git & GitHub",
+      "category": "DevOps & tooling",
+      "level": "Proficient"
+    },
+    {
+      "id": "sk-22",
+      "name": "Postman",
+      "category": "DevOps & tooling",
+      "level": "Proficient"
     }
   ],
   "projects": [
@@ -215,64 +300,108 @@
       "title": "TrustPay BD - FinTech Payment Ecosystem",
       "description": "High-throughput digital payment processing engine and merchant settlement gateway engineered for instantaneous transaction processing.",
       "tags": ["Laravel", "React.js", "REST API", "MySQL"],
-      "image": "/assets/project-gtshop.png",
-      "link": "https://trustpaybd.net/"
+      "image": "",
+      "link": "https://trustpaybd.net/",
+      "draft": false
     },
     {
       "id": "prj-2",
       "title": "Pitor Store - Modern E-Commerce Marketplace",
       "description": "Enterprise-grade online store ecosystem with real-time stock management, custom merchant invoicing, and lightning-fast checkout.",
       "tags": ["Laravel", "Next.js", "Node.js", "Tailwind"],
-      "image": "/assets/project-gtshop.png",
-      "link": "https://pitor.store/"
+      "image": "",
+      "link": "https://pitor.store/",
+      "draft": false
     },
     {
       "id": "prj-3",
       "title": "Pro iRecharge - Automated Utility & Recharge Portal",
       "description": "High-availability telecom billing and automated mobile top-up system integrating multiple carrier API endpoints seamlessly.",
       "tags": ["PHP", "Laravel", "APIs", "Database Management"],
-      "image": "/assets/project-mimmi.png",
-      "link": "https://pro.irecharge.net/"
+      "image": "",
+      "link": "https://pro.irecharge.net/",
+      "draft": false
     },
     {
       "id": "prj-4",
       "title": "Sushi Planet - Online Food Ordering Web & Mobile System",
       "description": "Interactive restaurant ordering web platform and mobile app featuring dynamic menu customization, order dispatching, and table reservation.",
       "tags": ["React", "Laravel", "MySQL", "Responsive UI"],
-      "image": "/assets/project-gtshop.png",
-      "link": "https://sushiplanet.net/"
+      "image": "",
+      "link": "https://sushiplanet.net/",
+      "draft": false
     },
     {
       "id": "prj-5",
       "title": "Real-Time Live Streaming Platform Architecture",
       "description": "Low-latency video streaming platform powered by WebRTC signaling servers, Node.js real-time event loops, and Flutter mobile client.",
       "tags": ["WebRTC", "Node.js", "Flutter", "Socket.IO"],
-      "image": "/assets/project-gtshop.png",
-      "link": "https://pitor.net/"
+      "image": "",
+      "link": "https://pitor.net/",
+      "draft": false
     },
     {
       "id": "prj-6",
       "title": "Real-Time Multiplayer Ludo Gaming Engine",
       "description": "Low-latency multiplayer board game backend and frontend built with Socket.IO, Node.js, and Laravel for synchronized room states.",
       "tags": ["Socket.IO", "Node.js", "Laravel", "Real-Time"],
-      "image": "/assets/project-mimmi.png",
-      "link": "https://pitor.net/"
+      "image": "",
+      "link": "https://pitor.net/",
+      "draft": false
     },
     {
       "id": "prj-7",
       "title": "Mentor Assist & Educational Platform",
       "description": "Dedicated learning management system and live tutoring portal connecting mentors with students worldwide.",
       "tags": ["Laravel", "Node.js", "WebRTC", "MySQL"],
-      "image": "/assets/project-gtshop.png",
-      "link": "https://mentorassist.online/"
+      "image": "",
+      "link": "https://mentorassist.online/",
+      "draft": false
     },
     {
       "id": "prj-8",
       "title": "Blood Link Online - Emergency Donor Portal",
       "description": "Geo-located healthcare community platform designed to match urgent blood donors with recipients in real-time.",
       "tags": ["Laravel", "PHP OOP", "MySQL", "Bootstrap"],
-      "image": "/assets/project-mimmi.png",
-      "link": "https://bloodlinkonline.xyz/"
+      "image": "",
+      "link": "https://bloodlinkonline.xyz/",
+      "draft": false
+    },
+    {
+      "id": "prj-draft-1",
+      "title": "",
+      "description": "",
+      "tags": [],
+      "image": "",
+      "link": "",
+      "draft": true
+    },
+    {
+      "id": "prj-draft-2",
+      "title": "",
+      "description": "",
+      "tags": [],
+      "image": "",
+      "link": "",
+      "draft": true
+    },
+    {
+      "id": "prj-draft-3",
+      "title": "",
+      "description": "",
+      "tags": [],
+      "image": "",
+      "link": "",
+      "draft": true
+    },
+    {
+      "id": "prj-draft-4",
+      "title": "",
+      "description": "",
+      "tags": [],
+      "image": "",
+      "link": "",
+      "draft": true
     }
   ]
 }

@@ -2,16 +2,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  max-width: 46rem;
   margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
 }
 
-.center {
-  align-items: center;
-  text-align: center;
-  margin-inline: auto;
-}
-
+/* --- index · eyebrow · rule --------------------------------------------- */
 .top {
   display: flex;
   align-items: center;
@@ -19,20 +13,80 @@
 }
 
 .index {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
   font-family: var(--font-mono);
   font-size: var(--step--2);
-  letter-spacing: 0.1em;
-  color: var(--fg-subtle);
+  color: var(--accent);
+}
+
+/* The eyebrow's own leading dash is redundant next to the index box. */
+.top :global(.eyebrow)::before {
+  display: none;
+}
+
+/* A rule running out to the right edge sets the section apart without
+   another border. */
+.rule {
+  flex: 1;
+  height: 1px;
+  min-width: var(--space-5);
+  background: linear-gradient(to right, var(--line-strong), transparent);
 }
 
 .title {
+  max-width: 22ch;
   font-size: var(--step-4);
   font-weight: 600;
 }
 
 .description {
+  max-width: 44ch;
   font-size: var(--step-1);
   line-height: 1.6;
   color: var(--fg-muted);
-  max-width: 38rem;
+}
+
+/* --- centred variant ----------------------------------------------------- */
+.center {
+  align-items: center;
+  text-align: center;
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.center .rule {
+  display: none;
+}
+
+/* --- breakpoints --------------------------------------------------------- */
+@media (min-width: 58rem) {
+  .heading:not(.center) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    grid-template-areas:
+      'top  top'
+      'title description';
+    align-items: end;
+    column-gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .top {
+    grid-area: top;
+  }
+
+  .title {
+    grid-area: title;
+  }
+
+  .description {
+    grid-area: description;
+    padding-bottom: 0.35rem;
+  }
 }

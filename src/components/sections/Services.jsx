@@ -34,7 +34,7 @@ export default function Services({ services = [], siteSettings = {} }) {
           index="02"
           eyebrow={siteSettings.servicesSubtitle}
           title={siteSettings.servicesTitle}
-          description="Four areas I work in day to day, from the first schema to the deployed build."
+          description={`${services.length} areas I work in day to day — from the first schema to the deployed build.`}
         />
 
         <ol className={styles.list}>

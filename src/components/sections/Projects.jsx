@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
 import Icon from '@/components/ui/Icon';
+import ProjectCover from '@/components/ui/ProjectCover';
 import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
 import styles from './Projects.module.css';
@@ -14,6 +15,8 @@ function tagsOf(project) {
   return Array.isArray(value) ? value.filter(Boolean) : [];
 }
 
+// Receives published projects only — the server filters drafts out so they
+// never reach the browser.
 export default function Projects({ projects = [], siteSettings = {} }) {
   const [filter, setFilter] = useState(ALL);
 
@@ -39,16 +42,35 @@ export default function Projects({ projects = [], siteSettings = {} }) {
     [projects, filter]
   );
 
+  // A one-line summary built from the projects themselves, so it stays
+  // accurate as entries are added or edited.
+  const summary = useMemo(() => {
+    const counts = new Map();
+    for (const project of projects) {
+      for (const tag of tagsOf(project)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    }
+    const top = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 3)
+      .map(([tag]) => tag);
+
+    const lead = `${projects.length} platform${projects.length === 1 ? '' : 's'} in production`;
+    if (top.length === 0) return `${lead}.`;
+    return `${lead}, built mostly with ${top.slice(0, -1).join(', ')}${
+      top.length > 1 ? ' and ' : ''
+    }${top.at(-1)}.`;
+  }, [projects]);
+
   if (projects.length === 0) return null;
 
   return (
     <section id="work" className="section">
       <div className="shell">
         <SectionHeading
-          index="04"
+          index="05"
           eyebrow={siteSettings.projectsSubtitle}
           title={siteSettings.projectsTitle}
-          description={`${projects.length} platforms in production — payments, commerce, real-time streaming and multiplayer systems.`}
+          description={summary}
         />
 
         {filters.length > 1 ? (
@@ -82,23 +104,23 @@ export default function Projects({ projects = [], siteSettings = {} }) {
                 delay={Math.min(i, 4) * 0.05}
                 className={`${styles.card} ${i === 0 && filter === ALL ? styles.featured : ''}`}
               >
-                <article className={styles.cardInner}>
+                <article className={`${styles.cardInner} card-hover`}>
                   <div className={styles.thumb}>
                     {project.image ? (
-                      <Image
-                        src={project.image}
-                        alt={`Screenshot of ${title}`}
-                        width={960}
-                        height={600}
-                        sizes="(max-width: 56rem) 100vw, 580px"
-                        className={styles.thumbImg}
-                      />
+                      <>
+                        <Image
+                          src={project.image}
+                          alt={`Screenshot of ${title}`}
+                          width={960}
+                          height={600}
+                          sizes="(max-width: 56rem) 100vw, 580px"
+                          className={styles.thumbImg}
+                        />
+                        <span className={styles.badge}>{String(i + 1).padStart(2, '0')}</span>
+                      </>
                     ) : (
-                      <span className={styles.thumbFallback} aria-hidden="true">
-                        <Icon name="image" size="1.5rem" />
-                      </span>
+                      <ProjectCover title={title} tags={tags} index={i} />
                     )}
-                    <span className={styles.badge}>{String(i + 1).padStart(2, '0')}</span>
 
                     {isLink ? (
                       <span className={styles.cta} aria-hidden="true">

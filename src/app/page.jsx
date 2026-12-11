@@ -2,6 +2,7 @@ import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
 import Services from '@/components/sections/Services';
 import Experience from '@/components/sections/Experience';
+import Stack from '@/components/sections/Stack';
 import Projects from '@/components/sections/Projects';
 import Contact from '@/components/sections/Contact';
 import { getPortfolioData } from '@/lib/portfolioStore';
@@ -9,6 +10,13 @@ import { buildPersonJsonLd, getSiteUrl } from '@/lib/siteConfig';
 
 // The admin panel edits this content at runtime, so the page is always fresh.
 export const dynamic = 'force-dynamic';
+
+/** A project is live once it is not a draft and has a title and a description. */
+function isPublished(project) {
+  return (
+    !project?.draft && Boolean(project?.title?.trim()) && Boolean(project?.description?.trim())
+  );
+}
 
 /** Headline figures, all counted from the data rather than hard-coded. */
 function buildStats(data) {
@@ -18,8 +26,8 @@ function buildStats(data) {
       if (project.url && project.url !== '#') liveUrls.add(project.url);
     }
   }
-  for (const project of data.projects ?? []) {
-    const href = project.link ?? project.url;
+  for (const project of (data.projects ?? []).filter(isPublished)) {
+    const href = project.link;
     if (href && href !== '#') liveUrls.add(href);
   }
 
@@ -61,6 +69,9 @@ export default async function HomePage() {
     projects,
   } = data;
 
+  // Drafts never leave the server, so they stay out of the HTML payload too.
+  const publishedProjects = (projects ?? []).filter(isPublished);
+
   const jsonLd = buildPersonJsonLd(data, getSiteUrl());
 
   return (
@@ -80,8 +91,9 @@ export default async function HomePage() {
       />
       <About personal={personal} siteSettings={siteSettings} education={education} />
       <Services services={services} siteSettings={siteSettings} />
-      <Experience experience={experience} skills={skills} siteSettings={siteSettings} />
-      <Projects projects={projects} siteSettings={siteSettings} />
+      <Experience experience={experience} siteSettings={siteSettings} />
+      <Stack skills={skills} />
+      <Projects projects={publishedProjects} siteSettings={siteSettings} />
       <Contact personal={personal} siteSettings={siteSettings} />
     </>
   );
