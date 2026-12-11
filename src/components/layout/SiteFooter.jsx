@@ -79,13 +79,9 @@ export default function SiteFooter({ siteSettings = {}, personal = {} }) {
         </span>
       </div>
 
-      <div className="shell flex flex-wrap items-center justify-between gap-3 border-t border-line py-6">
+      <div className="shell flex flex-wrap items-center justify-center gap-3 border-t border-line py-6">
         <p className="font-mono text-2xs text-fg-subtle">
           {siteSettings.footerText ?? `© ${new Date().getFullYear()} ${personal.name ?? ''}`}
-        </p>
-        <p className="inline-flex items-center gap-2 font-mono text-2xs text-fg-subtle">
-          <Icon name="code" size="0.9rem" />
-          Next.js · Tailwind CSS · Vercel
         </p>
       </div>
     </footer>
