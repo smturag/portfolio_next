@@ -173,7 +173,8 @@
       "id": "sk-1",
       "name": "React.js",
       "category": "Frontend",
-      "level": "Advanced"
+      "level": "Advanced",
+      "featured": true
     },
     {
       "id": "sk-2",
@@ -209,7 +210,8 @@
       "id": "sk-6",
       "name": "Laravel",
       "category": "Backend",
-      "level": "Expert"
+      "level": "Expert",
+      "featured": true
     },
     {
       "id": "sk-7",
@@ -233,7 +235,8 @@
       "id": "sk-24",
       "name": "Go",
       "category": "Backend",
-      "level": "Advanced"
+      "level": "Advanced",
+      "featured": true
     },
     {
       "id": "sk-9",
@@ -245,7 +248,8 @@
       "id": "sk-25",
       "name": "System design & scalability",
       "category": "Architecture",
-      "level": "Specialist"
+      "level": "Specialist",
+      "featured": true
     },
     {
       "id": "sk-26",
@@ -275,13 +279,15 @@
       "id": "sk-12",
       "name": "Flutter",
       "category": "Mobile",
-      "level": "Advanced"
+      "level": "Advanced",
+      "featured": true
     },
     {
       "id": "sk-13",
       "name": "Socket.IO",
       "category": "Real-time",
-      "level": "Specialist"
+      "level": "Specialist",
+      "featured": true
     },
     {
       "id": "sk-14",

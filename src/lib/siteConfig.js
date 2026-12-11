@@ -57,6 +57,15 @@ const LEVEL_RANK = {
  * whole stack.
  */
 export function pickHeadlineSkills(data, limit) {
+  // A skill can be marked `featured` in the data to pin it to the summary,
+  // which is how the stack gets described deliberately rather than by level
+  // alone — two technologies can both be "Advanced" and still not be equally
+  // worth leading with.
+  const featured = (data?.skills ?? [])
+    .filter((skill) => skill?.featured && skill.name)
+    .map((skill) => skill.name);
+  if (featured.length >= limit) return featured.slice(0, limit);
+
   const best = new Map();
 
   for (const skill of data?.skills ?? []) {
@@ -68,7 +77,11 @@ export function pickHeadlineSkills(data, limit) {
     if (!current || rank > current.rank) best.set(skill.category, { name: skill.name, rank });
   }
 
-  return [...best.values()].slice(0, limit).map((entry) => entry.name);
+  const rest = [...best.values()]
+    .map((entry) => entry.name)
+    .filter((name) => !featured.includes(name));
+
+  return [...featured, ...rest].slice(0, limit);
 }
 
 export function buildDescription(data) {

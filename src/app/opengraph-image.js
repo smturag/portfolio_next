@@ -27,7 +27,7 @@ export default async function OpengraphImage() {
     .replace(/^https?:\/\//, '')
     .replace(/\/$/, '');
 
-  const skills = pickHeadlineSkills(data, 5);
+  const skills = pickHeadlineSkills(data, 6);
 
   const initials = name
     .split(/\s+/)
@@ -44,10 +44,13 @@ export default async function OpengraphImage() {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        backgroundColor: '#0a0a0c',
+        backgroundColor: '#0b0c18',
         // Satori supports a narrow gradient syntax; a plain linear ramp is
-        // the reliable way to get the accent glow.
-        backgroundImage: 'linear-gradient(130deg, #1b2668 0%, #0f1026 38%, #0a0a0c 72%)',
+        // the reliable way to get the accent glow. Messenger and WhatsApp
+        // shrink this to a small thumbnail, so the indigo has to carry far
+        // enough across the frame to still read as a colour there.
+        backgroundImage:
+          'linear-gradient(125deg, #3d4edb 0%, #2a35a0 20%, #1a2060 44%, #11142e 70%, #0b0c18 100%)',
         padding: '64px 72px',
         fontFamily: 'sans-serif',
         borderTop: '6px solid #4f62e0',
@@ -64,8 +67,10 @@ export default async function OpengraphImage() {
               width: 64,
               height: 64,
               borderRadius: 16,
-              backgroundColor: '#4f62e0',
-              color: '#ffffff',
+              // On the brighter end of the gradient an indigo mark on indigo
+              // all but disappeared, so the mark inverts instead.
+              backgroundColor: '#ffffff',
+              color: '#2a35a0',
               fontSize: 28,
               fontWeight: 700,
               letterSpacing: -1,
@@ -91,11 +96,11 @@ export default async function OpengraphImage() {
           style={{
             display: 'flex',
             alignItems: 'center',
-            border: '1px solid #3a3c42',
+            border: '1px solid #59606e',
             borderRadius: 999,
             padding: '10px 20px',
             fontSize: 19,
-            color: '#a9acb4',
+            color: '#c8cbd2',
           }}
         >
           <div
@@ -151,9 +156,9 @@ export default async function OpengraphImage() {
                 display: 'flex',
                 alignItems: 'center',
                 borderRadius: 8,
-                border: '1px solid #36489e',
-                backgroundColor: '#172253',
-                color: '#9ba9ff',
+                border: '1px solid #5566d8',
+                backgroundColor: '#1d2660',
+                color: '#c3cbff',
                 padding: '8px 16px',
                 marginRight: i === skills.length - 1 ? 0 : 12,
                 fontSize: 20,
