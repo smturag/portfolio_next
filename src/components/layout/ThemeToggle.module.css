@@ -1,0 +1,22 @@
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--fg-muted);
+  transition:
+    background-color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    rotate var(--t-base) var(--ease);
+}
+
+.toggle:hover {
+  background: var(--surface-hover);
+  border-color: var(--line-bold);
+  color: var(--accent);
+  rotate: -18deg;
+}

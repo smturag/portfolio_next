@@ -1,6 +1,7 @@
+import { cache } from 'react';
 import { put, list } from '@vercel/blob';
-import fs from 'fs/promises';
-import path from 'path';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 
 // Blob key where the live, editable portfolio data is stored.
 const BLOB_KEY = 'data/portfolio.json';
@@ -18,7 +19,11 @@ async function readBundled() {
   }
 }
 
-export async function getPortfolioData() {
+/**
+ * Reads the live portfolio content. Wrapped in React's `cache` so the layout,
+ * the metadata generator and the page share one read per request.
+ */
+export const getPortfolioData = cache(async () => {
   // If Blob isn't configured (e.g. local dev), use the bundled file.
   if (!process.env.BLOB_READ_WRITE_TOKEN) {
     return readBundled();
@@ -39,7 +44,7 @@ export async function getPortfolioData() {
 
   // No Blob copy yet — fall back to the bundled data.
   return readBundled();
-}
+});
 
 export async function savePortfolioData(data) {
   if (!process.env.BLOB_READ_WRITE_TOKEN) {
