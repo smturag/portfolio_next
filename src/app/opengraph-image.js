@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { getPortfolioData } from '@/lib/portfolioStore';
-import { getSiteUrl } from '@/lib/siteConfig';
+import { getSiteUrl, pickHeadlineSkills } from '@/lib/siteConfig';
 
 export const alt = 'S M Turag — Full Stack Web & Mobile Developer';
 export const size = { width: 1200, height: 630 };
@@ -27,10 +27,7 @@ export default async function OpengraphImage() {
     .replace(/^https?:\/\//, '')
     .replace(/\/$/, '');
 
-  const skills = (data?.skills ?? [])
-    .filter((skill) => ['Expert', 'Specialist'].includes(skill.level))
-    .slice(0, 5)
-    .map((skill) => skill.name);
+  const skills = pickHeadlineSkills(data, 5);
 
   const initials = name
     .split(/\s+/)

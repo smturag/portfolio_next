@@ -28,9 +28,10 @@
       "Full Stack Web Developer",
       "Mobile App Developer",
       "Laravel & Node.js Architect",
-      "React & React Native Engineer"
+      "React & React Native Engineer",
+      "Systems & Architecture Engineer"
     ],
-    "heroSubtitle": "Full Stack Web Developer specializing in front-end & back-end development. Experienced with all stages of the development cycle for dynamic web and cross-platform mobile applications.",
+    "heroSubtitle": "Full Stack Web Developer building scalable web and cross-platform mobile products — from system design and API architecture to real-time features and the servers they run on.",
     "bio": "I am S M Turag, a dedicated Full Stack Web and Mobile App Developer. I architect scalable web platforms and mobile applications using modern technologies including Laravel, React.js, Next.js, Node.js, React Native, and Flutter. Proven track record developing high-traffic FinTech solutions, real-time WebRTC streaming systems, multiplayer socket applications, and enterprise e-commerce platforms."
   },
   "services": [
@@ -50,13 +51,13 @@
       "id": "srv-3",
       "icon": "Backend",
       "title": "Backend, APIs & Database Architecture",
-      "description": "Designing robust RESTful APIs, real-time WebRTC/Socket.IO communication, and optimized schemas across MySQL, PostgreSQL, and MongoDB."
+      "description": "Building secure, well-documented REST APIs in Laravel, Node.js and Go, backed by relational and NoSQL data models designed to scale."
     },
     {
       "id": "srv-4",
       "icon": "Scrapping",
-      "title": "DevOps, Server & System Management",
-      "description": "Managing Linux servers, Docker containerization, cloud deployments, and automated testing following SOLID principles and PSR standards."
+      "title": "System Design, DevOps & Infrastructure",
+      "description": "Designing systems that hold up under load — microservices, message queues, caching and load balancing — then shipping them with Docker, Nginx, Kubernetes and CI/CD pipelines on hardened Linux servers."
     }
   ],
   "education": [
@@ -177,22 +178,32 @@
     {
       "id": "sk-2",
       "name": "Next.js",
-      "category": "Frontend"
+      "category": "Frontend",
+      "level": "Advanced"
+    },
+    {
+      "id": "sk-23",
+      "name": "TypeScript",
+      "category": "Frontend",
+      "level": "Advanced"
     },
     {
       "id": "sk-3",
       "name": "Tailwind CSS",
-      "category": "Frontend"
-    },
-    {
-      "id": "sk-4",
-      "name": "Bootstrap",
-      "category": "Frontend"
+      "category": "Frontend",
+      "level": "Advanced"
     },
     {
       "id": "sk-5",
       "name": "Responsive UI",
-      "category": "Frontend"
+      "category": "Frontend",
+      "level": "Advanced"
+    },
+    {
+      "id": "sk-4",
+      "name": "Bootstrap",
+      "category": "Frontend",
+      "level": "Proficient"
     },
     {
       "id": "sk-6",
@@ -207,20 +218,52 @@
       "level": "Expert"
     },
     {
+      "id": "sk-10",
+      "name": "REST APIs",
+      "category": "Backend",
+      "level": "Expert"
+    },
+    {
       "id": "sk-8",
       "name": "Node.js",
       "category": "Backend",
       "level": "Advanced"
     },
     {
-      "id": "sk-9",
-      "name": "Express",
-      "category": "Backend"
+      "id": "sk-24",
+      "name": "Go",
+      "category": "Backend",
+      "level": "Advanced"
     },
     {
-      "id": "sk-10",
-      "name": "REST APIs",
-      "category": "Backend"
+      "id": "sk-9",
+      "name": "Express",
+      "category": "Backend",
+      "level": "Advanced"
+    },
+    {
+      "id": "sk-25",
+      "name": "System design & scalability",
+      "category": "Architecture",
+      "level": "Specialist"
+    },
+    {
+      "id": "sk-26",
+      "name": "Microservices",
+      "category": "Architecture",
+      "level": "Advanced"
+    },
+    {
+      "id": "sk-27",
+      "name": "Message queues",
+      "category": "Architecture",
+      "level": "Advanced"
+    },
+    {
+      "id": "sk-28",
+      "name": "Caching & load balancing",
+      "category": "Architecture",
+      "level": "Advanced"
     },
     {
       "id": "sk-11",
@@ -267,13 +310,32 @@
     {
       "id": "sk-18",
       "name": "Redis",
-      "category": "Databases"
+      "category": "Databases",
+      "level": "Experienced"
     },
     {
       "id": "sk-19",
       "name": "Docker",
       "category": "DevOps & tooling",
       "level": "Experienced"
+    },
+    {
+      "id": "sk-29",
+      "name": "Kubernetes",
+      "category": "DevOps & tooling",
+      "level": "Experienced"
+    },
+    {
+      "id": "sk-30",
+      "name": "Nginx",
+      "category": "DevOps & tooling",
+      "level": "Advanced"
+    },
+    {
+      "id": "sk-31",
+      "name": "CI/CD (GitHub Actions)",
+      "category": "DevOps & tooling",
+      "level": "Advanced"
     },
     {
       "id": "sk-20",

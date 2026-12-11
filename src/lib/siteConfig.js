@@ -38,16 +38,45 @@ export const NAV_SECTIONS = [
  * longer than that, so this builds a specific sentence from the data instead
  * of letting the page copy be cut mid-word.
  */
+/** How much a level is worth when choosing which skills to lead with. */
+const LEVEL_RANK = {
+  expert: 4,
+  specialist: 4,
+  advanced: 3,
+  experienced: 2,
+  proficient: 1,
+};
+
+/**
+ * The skills to lead with in the meta description and the social card.
+ *
+ * Taking the top N by level alone produced a lopsided list — the strongest
+ * entries clustered in two categories, so the card read as a backend-only
+ * CV. This takes the strongest skill from each category instead, in the
+ * order the data lists them, which keeps the summary representative of the
+ * whole stack.
+ */
+export function pickHeadlineSkills(data, limit) {
+  const best = new Map();
+
+  for (const skill of data?.skills ?? []) {
+    if (!skill?.name || !skill.category) continue;
+    const rank = LEVEL_RANK[String(skill.level ?? '').toLowerCase()] ?? 0;
+    if (rank === 0) continue;
+
+    const current = best.get(skill.category);
+    if (!current || rank > current.rank) best.set(skill.category, { name: skill.name, rank });
+  }
+
+  return [...best.values()].slice(0, limit).map((entry) => entry.name);
+}
+
 export function buildDescription(data) {
   const personal = data?.personal ?? {};
   const name = personal.name ?? 'S M Turag';
   const role = personal.titles?.[0] ?? 'Full Stack Developer';
 
-  const headline = (data?.skills ?? [])
-    .filter((skill) => ['Expert', 'Specialist', 'Advanced'].includes(skill.level))
-    .slice(0, 6)
-    .map((skill) => skill.name)
-    .join(', ');
+  const headline = pickHeadlineSkills(data, 5).join(', ');
 
   const live = (data?.projects ?? []).filter(
     (project) => !project.draft && project.title?.trim() && project.link && project.link !== '#'

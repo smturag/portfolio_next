@@ -8,6 +8,7 @@ const CATEGORY_ICONS = {
   backend: 'server',
   mobile: 'smartphone',
   'real-time': 'sparkle',
+  architecture: 'globe',
   databases: 'server',
   database: 'server',
   'devops & tooling': 'terminal',
