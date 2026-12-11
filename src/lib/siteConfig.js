@@ -1,3 +1,9 @@
+/**
+ * The production origin, used when nothing in the environment says otherwise.
+ * Set NEXT_PUBLIC_SITE_URL to override it (a custom domain, a preview, etc.).
+ */
+export const PRODUCTION_URL = 'https://smturag.vercel.app';
+
 /** Canonical origin of the deployment, used for metadata, sitemap and robots. */
 export function getSiteUrl() {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
@@ -9,6 +15,9 @@ export function getSiteUrl() {
   if (process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`;
   }
+  // A production build with no deployment URL still has to emit absolute,
+  // shareable metadata — localhost would break every link preview.
+  if (process.env.NODE_ENV === 'production') return PRODUCTION_URL;
   return 'http://localhost:3000';
 }
 
@@ -23,6 +32,41 @@ export const NAV_SECTIONS = [
 ];
 
 /**
+ * A concise, keyword-bearing meta description.
+ *
+ * Search results truncate around 160 characters, and the hero subtitle is
+ * longer than that, so this builds a specific sentence from the data instead
+ * of letting the page copy be cut mid-word.
+ */
+export function buildDescription(data) {
+  const personal = data?.personal ?? {};
+  const name = personal.name ?? 'S M Turag';
+  const role = personal.titles?.[0] ?? 'Full Stack Developer';
+
+  const headline = (data?.skills ?? [])
+    .filter((skill) => ['Expert', 'Specialist', 'Advanced'].includes(skill.level))
+    .slice(0, 6)
+    .map((skill) => skill.name)
+    .join(', ');
+
+  const live = (data?.projects ?? []).filter(
+    (project) => !project.draft && project.title?.trim() && project.link && project.link !== '#'
+  ).length;
+
+  const parts = [
+    personal.location ? `${name} — ${role} in ${personal.location}.` : `${name} — ${role}.`,
+    headline ? `${headline}.` : '',
+    live > 0 ? `${live} platforms in production.` : '',
+  ].filter(Boolean);
+
+  const description = parts.join(' ');
+  if (description.length <= 160) return description;
+
+  // Trim at a word boundary rather than mid-word.
+  return `${description.slice(0, 157).replace(/[\s,.]+\S*$/, '')}…`;
+}
+
+/**
  * Builds a JSON-LD `Person` document so search engines can read the
  * portfolio as structured data rather than guessing from the markup.
  */
@@ -32,9 +76,9 @@ export function buildPersonJsonLd(data, siteUrl) {
   const skills = (data?.skills ?? []).map((skill) => skill.name).filter(Boolean);
   const currentRole = (data?.experience ?? [])[0];
 
-  return {
-    '@context': 'https://schema.org',
+  const person = {
     '@type': 'Person',
+    '@id': `${siteUrl}/#person`,
     name: personal.name,
     url: siteUrl,
     image: personal.avatar?.startsWith('http')
@@ -58,5 +102,30 @@ export function buildPersonJsonLd(data, siteUrl) {
     sameAs: Object.values(socials).filter(
       (url) => typeof url === 'string' && url.startsWith('http')
     ),
+  };
+
+  // A @graph lets the Person, the site and this page reference each other by
+  // id, which is what search engines expect from a profile page.
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      person,
+      {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        url: siteUrl,
+        name: `${personal.name} — Portfolio`,
+        inLanguage: 'en',
+        publisher: { '@id': `${siteUrl}/#person` },
+      },
+      {
+        '@type': 'ProfilePage',
+        '@id': `${siteUrl}/#webpage`,
+        url: siteUrl,
+        name: `${personal.name} — ${personal.titles?.[0] ?? ''}`.trim(),
+        about: { '@id': `${siteUrl}/#person` },
+        isPartOf: { '@id': `${siteUrl}/#website` },
+      },
+    ],
   };
 }

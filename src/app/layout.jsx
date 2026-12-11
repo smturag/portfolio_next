@@ -4,7 +4,7 @@ import SiteHeader from '@/components/layout/SiteHeader';
 import SiteFooter from '@/components/layout/SiteFooter';
 import ThemeScript from '@/components/layout/ThemeScript';
 import { getPortfolioData } from '@/lib/portfolioStore';
-import { getSiteUrl } from '@/lib/siteConfig';
+import { buildDescription, getSiteUrl } from '@/lib/siteConfig';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -33,9 +33,7 @@ export async function generateMetadata() {
   const name = data?.personal?.name ?? 'S M Turag';
   const role = data?.personal?.titles?.[0] ?? 'Full Stack Developer';
   const title = `${name} — ${role}`;
-  const description =
-    data?.personal?.heroSubtitle ??
-    'Full stack web and mobile developer building scalable platforms, real-time systems and cross-platform apps.';
+  const description = buildDescription(data);
 
   return {
     metadataBase: new URL(siteUrl),
@@ -63,13 +61,13 @@ export async function generateMetadata() {
       description,
       url: siteUrl,
       locale: 'en_US',
-      images: [{ url: '/assets/og-cover.jpg', width: 1200, height: 630, alt: `${name} — ${role}` }],
+      // The card itself comes from app/opengraph-image.js — naming images
+      // here would override that generated route.
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: ['/assets/og-cover.jpg'],
     },
     icons: {
       icon: '/favicon.ico',
