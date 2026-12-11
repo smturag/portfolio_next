@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { getPortfolioData } from '@/lib/portfolioStore';
-import { getSiteUrl, pickHeadlineSkills } from '@/lib/siteConfig';
+import { buildMonogram, getSiteUrl, pickHeadlineSkills } from '@/lib/siteConfig';
 
 export const alt = 'S M Turag — Full Stack Web & Mobile Developer';
 export const size = { width: 1200, height: 630 };
@@ -29,12 +29,7 @@ export default async function OpengraphImage() {
 
   const skills = pickHeadlineSkills(data, 6);
 
-  const initials = name
-    .split(/\s+/)
-    .map((word) => word[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
+  const initials = buildMonogram(data?.siteSettings?.brandName ?? name);
 
   return new ImageResponse(
     <div

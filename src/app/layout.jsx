@@ -69,11 +69,6 @@ export async function generateMetadata() {
       title,
       description,
     },
-    icons: {
-      icon: '/favicon.ico',
-      shortcut: '/favicon.ico',
-      apple: '/assets/avatar.jpg',
-    },
     robots: {
       index: true,
       follow: true,

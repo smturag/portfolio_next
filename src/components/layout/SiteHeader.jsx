@@ -7,6 +7,7 @@ import Icon from '@/components/ui/Icon';
 import ThemeToggle from './ThemeToggle';
 import ScrollProgress from './ScrollProgress';
 import { NAV_SECTIONS } from '@/lib/siteConfig';
+import { buildMonogram } from '@/lib/siteConfig';
 
 export default function SiteHeader({ brandName = 'Portfolio', resumeUrl }) {
   const pathname = usePathname();
@@ -64,12 +65,7 @@ export default function SiteHeader({ brandName = 'Portfolio', resumeUrl }) {
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
-  const initials = brandName
-    .split(/\s+/)
-    .map((word) => word[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
+  const initials = buildMonogram(brandName);
 
   return (
     <>

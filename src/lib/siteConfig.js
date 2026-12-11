@@ -21,6 +21,23 @@ export function getSiteUrl() {
   return 'http://localhost:3000';
 }
 
+/**
+ * The brand monogram: first letter of the first and last word.
+ *
+ * The header read it off the brand name and the social card off the full
+ * name, so the site showed "ST" while every shared link showed "SM". One
+ * rule, applied to both, keeps the mark and the favicon in step.
+ */
+export function buildMonogram(name) {
+  const words = String(name ?? '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (words.length === 0) return '';
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+}
+
 /** Sections rendered on the home page, in order. Drives nav and the sitemap. */
 export const NAV_SECTIONS = [
   { id: 'about', label: 'About' },
