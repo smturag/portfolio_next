@@ -7,6 +7,7 @@ import Projects from '@/components/sections/Projects';
 import Contact from '@/components/sections/Contact';
 import { getPortfolioData } from '@/lib/portfolioStore';
 import { buildPersonJsonLd, getSiteUrl } from '@/lib/siteConfig';
+import Globe from '@/components/ui/Globe';
 
 // The admin panel edits this content at runtime, so the page is always fresh.
 export const dynamic = 'force-dynamic';
@@ -74,6 +75,10 @@ export default async function HomePage() {
 
   return (
     <>
+      {/* Fixed behind the whole page: a turning world, with a lens that
+          magnifies whatever the pointer rests over. */}
+      <Globe />
+
       <script
         type="application/ld+json"
         // Structured data for search engines; the content is our own.

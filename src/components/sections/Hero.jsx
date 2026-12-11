@@ -3,7 +3,6 @@ import Icon from '@/components/ui/Icon';
 import Reveal from '@/components/ui/Reveal';
 import RoleRotator from '@/components/ui/RoleRotator';
 import Marquee from '@/components/ui/Marquee';
-import Globe from '@/components/ui/Globe';
 
 export default function Hero({ personal = {}, siteSettings = {}, stats = [], skills = [] }) {
   return (
@@ -16,9 +15,6 @@ export default function Hero({ personal = {}, siteSettings = {}, stats = [], ski
         aria-hidden="true"
         className="pointer-events-none absolute -top-104 left-1/2 -z-10 h-200 w-[min(80rem,150%)] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--a9)_16%,transparent)_0%,transparent_62%)]"
       />
-
-      {/* The turning globe, behind the type. Its lens follows the pointer. */}
-      <Globe className="-z-10" />
 
       <div className="shell">
         {/* A thin masthead rule, the way a cover page opens. */}
