@@ -6,7 +6,6 @@ import Icon from '@/components/ui/Icon';
 import ProjectCover from '@/components/ui/ProjectCover';
 import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
-import styles from './Projects.module.css';
 
 const ALL = 'All';
 
@@ -19,15 +18,14 @@ function tagsOf(project) {
 // never reach the browser.
 export default function Projects({ projects = [], siteSettings = {} }) {
   const [filter, setFilter] = useState(ALL);
+  const [hovered, setHovered] = useState(null);
 
-  // Tags that appear on more than one project make useful filters; a tag used
-  // once would just hide everything else to show a single card.
+  // Tags on more than one project make useful filters; a tag used once would
+  // just hide everything else to show a single row.
   const filters = useMemo(() => {
     const counts = new Map();
     for (const project of projects) {
-      for (const tag of tagsOf(project)) {
-        counts.set(tag, (counts.get(tag) ?? 0) + 1);
-      }
+      for (const tag of tagsOf(project)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
     }
     const shared = [...counts.entries()]
       .filter(([, count]) => count > 1)
@@ -63,6 +61,8 @@ export default function Projects({ projects = [], siteSettings = {} }) {
 
   if (projects.length === 0) return null;
 
+  const active = visible[hovered];
+
   return (
     <section id="work" className="section">
       <div className="shell">
@@ -74,97 +74,142 @@ export default function Projects({ projects = [], siteSettings = {} }) {
         />
 
         {filters.length > 1 ? (
-          <div className={styles.filters} role="group" aria-label="Filter projects by technology">
+          <div
+            className="mb-8 flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filter projects by technology"
+          >
             {filters.map((tag) => (
               <button
                 key={tag}
                 type="button"
                 onClick={() => setFilter(tag)}
-                className={styles.filter}
                 aria-pressed={filter === tag}
+                className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface px-3.5 py-1.5 font-mono text-2xs text-fg-muted transition-colors duration-150 hover:border-line-bold hover:text-fg aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
               >
                 {tag}
-                {tag === ALL ? <span className={styles.count}>{projects.length}</span> : null}
+                {tag === ALL ? <span className="opacity-70">{projects.length}</span> : null}
               </button>
             ))}
           </div>
         ) : null}
 
-        <ul className={styles.grid}>
-          {visible.map((project, i) => {
-            const tags = tagsOf(project);
-            const href = project.link ?? project.url;
-            const isLink = href && href !== '#';
-            const title = project.title ?? project.name;
+        {/* An editorial index of the work. On a pointer device the cover of the
+            row under the cursor floats beside the list; on touch and narrow
+            screens every row carries its own thumbnail instead. */}
+        <div className="relative lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
+          <ol className="flex flex-col border-t border-line" onMouseLeave={() => setHovered(null)}>
+            {visible.map((project, i) => {
+              const tags = tagsOf(project);
+              const href = project.link;
+              const isLink = href && href !== '#';
+              const title = project.title;
 
-            return (
-              <Reveal
-                as="li"
-                key={project.id ?? title}
-                delay={Math.min(i, 4) * 0.05}
-                className={`${styles.card} ${i === 0 && filter === ALL ? styles.featured : ''}`}
-              >
-                <article className={`${styles.cardInner} card-hover`}>
-                  <div className={styles.thumb}>
-                    {project.image ? (
-                      <>
+              const Row = isLink ? 'a' : 'div';
+
+              return (
+                <Reveal
+                  as="li"
+                  key={project.id ?? title}
+                  delay={Math.min(i, 5) * 0.04}
+                  className="group border-b border-line"
+                  onMouseEnter={() => setHovered(i)}
+                  onFocus={() => setHovered(i)}
+                >
+                  <Row
+                    {...(isLink ? { href, target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="flex items-start gap-4 py-5 transition-[padding,background-color] duration-300 ease-brand lg:gap-6 lg:group-hover:pl-4"
+                  >
+                    <span className="mt-1.5 font-mono text-2xs text-fg-subtle transition-colors group-hover:text-accent-text">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+
+                    {/* The inline thumbnail stands in for the floating preview. */}
+                    <span className="relative size-16 shrink-0 overflow-hidden rounded-md border border-line lg:hidden">
+                      {project.image ? (
                         <Image
                           src={project.image}
-                          alt={`Screenshot of ${title}`}
-                          width={960}
-                          height={600}
-                          sizes="(max-width: 56rem) 100vw, 580px"
-                          className={styles.thumbImg}
+                          alt=""
+                          width={160}
+                          height={160}
+                          sizes="64px"
+                          className="size-full object-cover"
                         />
-                        <span className={styles.badge}>{String(i + 1).padStart(2, '0')}</span>
-                      </>
-                    ) : (
-                      <ProjectCover title={title} tags={tags} index={i} />
-                    )}
+                      ) : (
+                        <ProjectCover title={title} tags={[]} />
+                      )}
+                    </span>
+
+                    <span className="flex min-w-0 flex-1 flex-col gap-2">
+                      <span className="font-display text-xl font-medium tracking-[-0.025em] transition-colors group-hover:text-accent-text lg:text-2xl">
+                        {title}
+                      </span>
+
+                      <span className="max-w-[46rem] text-xs leading-relaxed text-fg-muted">
+                        {project.description}
+                      </span>
+
+                      {tags.length > 0 ? (
+                        <span className="mt-1 flex flex-wrap gap-2">
+                          {tags.map((tag) => (
+                            <span key={tag} className="chip">
+                              {tag}
+                            </span>
+                          ))}
+                        </span>
+                      ) : null}
+                    </span>
 
                     {isLink ? (
-                      <span className={styles.cta} aria-hidden="true">
-                        Visit live site
-                        <Icon name="arrowUpRight" size="0.85rem" />
-                      </span>
+                      <Icon
+                        name="arrowUpRight"
+                        size="1.1rem"
+                        className="mt-1.5 shrink-0 text-fg-subtle transition-[translate,color] duration-200 ease-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text"
+                      />
                     ) : null}
-                  </div>
+                  </Row>
+                </Reveal>
+              );
+            })}
+          </ol>
 
-                  <div className={styles.body}>
-                    <h3 className={styles.title}>
-                      {isLink ? (
-                        <a
-                          href={href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={styles.titleLink}
-                        >
-                          {title}
-                          <Icon name="arrowUpRight" size="0.9rem" />
-                          <span className="visually-hidden"> (opens in a new tab)</span>
-                        </a>
-                      ) : (
-                        title
-                      )}
-                    </h3>
+          {/* Decorative: a live preview of the hovered row, pointer devices only. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none sticky top-[calc(var(--header-h)+3rem)] hidden h-max self-start lg:block"
+          >
+            <div
+              className={`group relative aspect-16/10 overflow-hidden rounded-lg border border-line bg-bg-subtle shadow-float transition-[opacity,scale] duration-300 ease-brand ${
+                active ? 'scale-100 opacity-100' : 'scale-[0.97] opacity-0'
+              }`}
+            >
+              {active ? (
+                active.image ? (
+                  <Image
+                    src={active.image}
+                    alt=""
+                    width={960}
+                    height={600}
+                    sizes="352px"
+                    className="size-full object-cover"
+                  />
+                ) : (
+                  <ProjectCover
+                    title={active.title}
+                    tags={tagsOf(active)}
+                    index={visible.indexOf(active)}
+                  />
+                )
+              ) : null}
+            </div>
 
-                    <p className={styles.description}>{project.description}</p>
-
-                    {tags.length > 0 ? (
-                      <ul className={styles.tags}>
-                        {tags.map((tag) => (
-                          <li key={tag} className="chip">
-                            {tag}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
-        </ul>
+            <p className="mt-3 h-5 font-mono text-2xs text-fg-subtle">
+              {active?.link && active.link !== '#'
+                ? active.link.replace(/^https?:\/\//, '').replace(/\/$/, '')
+                : ''}
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,7 +1,6 @@
 import Icon from '@/components/ui/Icon';
 import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
-import styles from './Stack.module.css';
 
 /** An icon per stack category, falling back to a generic one. */
 const CATEGORY_ICONS = {
@@ -16,7 +15,7 @@ const CATEGORY_ICONS = {
   tooling: 'terminal',
 };
 
-/** Levels worth calling out next to a technology. */
+/** Levels worth calling out beside a technology. */
 const STRONG_LEVELS = new Set(['expert', 'specialist']);
 
 /** Groups the flat skills array by `category`, preserving the data's order. */
@@ -45,25 +44,42 @@ export default function Stack({ skills = [] }) {
           description={`${skills.length} technologies across ${groups.length} areas — the ones I reach for, grouped by where they sit in a system.`}
         />
 
-        <div className={styles.grid}>
+        {/* Category on the left, technologies flowing on the right. */}
+        <div className="flex flex-col border-t border-line">
           {groups.map(([category, items], i) => (
-            <Reveal key={category} delay={i * 0.05} className={styles.group}>
-              <header className={styles.groupHead}>
-                <span className={styles.groupIcon} aria-hidden="true">
+            <Reveal
+              key={category}
+              delay={i * 0.04}
+              className="group grid gap-x-8 gap-y-4 border-b border-line py-6 transition-colors duration-200 md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] md:items-start"
+            >
+              <h3 className="inline-flex items-center gap-3 self-start">
+                <span
+                  aria-hidden="true"
+                  className="grid size-8 shrink-0 place-items-center rounded-sm border border-accent-line bg-accent-surface text-accent-text"
+                >
                   <Icon name={CATEGORY_ICONS[category.toLowerCase()] ?? 'code'} size="1rem" />
                 </span>
-                <h3 className={styles.groupTitle}>{category}</h3>
-                <span className={styles.groupCount}>{String(items.length).padStart(2, '0')}</span>
-              </header>
+                <span className="text-base font-medium tracking-tight">{category}</span>
+                <span className="font-mono text-2xs text-fg-subtle">
+                  {String(items.length).padStart(2, '0')}
+                </span>
+              </h3>
 
-              <ul className={styles.items}>
+              <ul className="flex flex-wrap gap-2">
                 {items.map((skill) => {
                   const strong = STRONG_LEVELS.has(String(skill.level ?? '').toLowerCase());
                   return (
-                    <li key={skill.id} className={styles.item} data-strong={strong || undefined}>
-                      <span className={styles.dot} aria-hidden="true" />
-                      <span className={styles.name}>{skill.name}</span>
-                      {skill.level ? <span className={styles.level}>{skill.level}</span> : null}
+                    <li
+                      key={skill.id}
+                      className={`chip py-1.5 text-xs ${strong ? 'chip-accent' : ''}`}
+                    >
+                      {strong ? (
+                        <span className="size-1 rounded-full bg-current" aria-hidden="true" />
+                      ) : null}
+                      {skill.name}
+                      {skill.level ? (
+                        <span className="text-2xs opacity-60">{skill.level}</span>
+                      ) : null}
                     </li>
                   );
                 })}

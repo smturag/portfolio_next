@@ -4,13 +4,15 @@
 
 **A fast, accessible, self-editing portfolio built on the Next.js App Router.**
 
-Server-rendered content, a token-driven CSS Modules design system, and a built-in
-admin panel that edits the live site without a redeploy.
+Server-rendered content, a token-driven Tailwind design system with verified
+colour contrast, and a built-in admin panel that edits the live site without a
+redeploy.
 
 [![CI](https://github.com/smturag/portfolio_next/actions/workflows/ci.yml/badge.svg)](https://github.com/smturag/portfolio_next/actions/workflows/ci.yml)
 [![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-18-087ea4?logo=react&logoColor=white)](https://react.dev)
-[![License: MIT](https://img.shields.io/badge/License-MIT-ff5c35.svg)](LICENSE)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-4f62e0.svg)](LICENSE)
 
 [Live site](https://smturag.com) · [Report a bug](https://github.com/smturag/portfolio_next/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/smturag/portfolio_next/issues/new?template=feature_request.yml)
 
@@ -48,9 +50,11 @@ Three ideas shape the codebase:
 2. **The server renders the page.** The home page is a server component, so the
    full content is in the HTML for crawlers and the first paint — no loading
    spinner, no client-side fetch waterfall.
-3. **Design decisions live in one place.** Colour, type scale, spacing, radii,
-   shadows and motion are custom properties in `src/app/globals.css`. Components
-   reference tokens; they never invent values.
+3. **Design decisions live in one place.** Colour, type scale, radii, shadows
+   and motion are declared once in `src/app/globals.css` and exposed to
+   Tailwind through `@theme inline`. Components use semantic utilities such as
+   `bg-surface` and `text-fg-muted` — never a raw hex, and never a `dark:`
+   variant.
 
 ## Features
 
@@ -59,7 +63,8 @@ Three ideas shape the codebase:
 - Server-rendered content with full metadata, Open Graph tags, `sitemap.xml`,
   `robots.txt` and JSON-LD `Person` structured data
 - Dark and light themes, system-aware, persisted, applied before first paint so
-  there is no flash of the wrong palette
+  there is no flash of the wrong palette — one set of utilities serves both,
+  because the theme swaps the variables the utilities point at
 - Fluid type and spacing scale — one layout from 320px to ultrawide, no
   breakpoint cliffs
 - Scroll-spy navigation, a full-screen mobile drawer, and a skip link
@@ -96,7 +101,9 @@ Three ideas shape the codebase:
 | Auth      | Web Crypto HMAC session cookie + Edge middleware          |
 | Quality   | ESLint (`next/core-web-vitals`), Prettier, data validator |
 
-No CSS framework, no component library, no icon package, no state library.
+No component library, no icon package, no state library — icons are inline SVG
+and the few repeated patterns (`.btn`, `.chip`, `.input`) live in a single
+`@layer components` block.
 
 ## Quick start
 
@@ -153,7 +160,7 @@ admin area needs the first three.
     ├── app/
     │   ├── layout.jsx         # fonts, metadata, header & footer
     │   ├── page.jsx           # home page — server component
-    │   ├── globals.css        # design tokens + base + shared primitives
+    │   ├── globals.css        # scales, Tailwind theme, base, shared patterns
     │   ├── robots.js
     │   ├── sitemap.js
     │   ├── not-found.jsx
@@ -174,7 +181,8 @@ admin area needs the first three.
         └── siteConfig.js      # site URL, nav sections, JSON-LD
 ```
 
-Each component sits beside its own `.module.css`.
+Components are styled with Tailwind utilities; there are no per-component
+stylesheets.
 
 ## Content model
 

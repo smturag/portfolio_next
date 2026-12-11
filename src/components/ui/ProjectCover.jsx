@@ -1,5 +1,3 @@
-import styles from './ProjectCover.module.css';
-
 /**
  * Generated cover art for a project that has no screenshot.
  *
@@ -116,34 +114,49 @@ function Pattern({ kind, seed }) {
   }
 }
 
+/* Three tonal mixes keep a grid of covers from flattening into one colour. */
+const SHADES = [
+  'color-mix(in srgb, var(--a9) 14%, var(--n2)), var(--n2)',
+  'color-mix(in srgb, var(--a9) 22%, var(--n2)), color-mix(in srgb, var(--n12) 4%, var(--n2))',
+  'var(--n2), color-mix(in srgb, var(--a9) 18%, var(--n2))',
+];
+
 export default function ProjectCover({ title = '', tags = [], index }) {
   const seed = hash(title);
   const pattern = PATTERNS[seed % PATTERNS.length];
   const angle = 20 + (seed % 5) * 14;
-  const shade = (seed >> 3) % 3; // three tonal variants keep the grid from flattening
+  const shade = SHADES[(seed >> 3) % SHADES.length];
 
   return (
-    <div className={styles.cover} data-shade={shade} style={{ '--angle': `${angle}deg` }}>
+    <div
+      className="relative grid size-full place-items-center overflow-hidden"
+      style={{ backgroundImage: `linear-gradient(${angle}deg, ${shade})` }}
+    >
       <svg
-        className={styles.pattern}
         viewBox="0 0 128 100"
         preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
         focusable="false"
+        className="absolute inset-0 size-full fill-none stroke-accent stroke-[0.6] opacity-30 transition-[opacity,scale] duration-500 ease-brand group-hover:scale-105 group-hover:opacity-45 [&_circle]:[vector-effect:non-scaling-stroke] [&_ellipse]:[vector-effect:non-scaling-stroke] [&_line]:[vector-effect:non-scaling-stroke] [&_path]:[vector-effect:non-scaling-stroke] [&_rect]:fill-accent [&_rect]:stroke-none [&_rect]:opacity-55"
       >
         <Pattern kind={pattern} seed={seed} />
       </svg>
 
-      <span className={styles.glyph} aria-hidden="true">
+      <span
+        aria-hidden="true"
+        className="relative font-display text-[clamp(3.5rem,11vw,6rem)] leading-none font-bold tracking-[-0.06em] text-transparent select-none [-webkit-text-stroke:1.5px_color-mix(in_srgb,var(--n12)_42%,transparent)]"
+      >
         {initialsOf(title)}
       </span>
 
-      <div className={styles.meta}>
+      <div className="absolute inset-x-4 bottom-4 flex items-baseline gap-3 font-mono text-2xs text-fg-subtle">
         {typeof index === 'number' ? (
-          <span className={styles.index}>{String(index + 1).padStart(2, '0')}</span>
+          <span className="text-accent-text">{String(index + 1).padStart(2, '0')}</span>
         ) : null}
         {tags.length > 0 ? (
-          <span className={styles.tags}>{tags.slice(0, 3).join(' · ')}</span>
+          <span className="overflow-hidden text-ellipsis whitespace-nowrap">
+            {tags.slice(0, 3).join(' · ')}
+          </span>
         ) : null}
       </div>
     </div>

@@ -48,10 +48,8 @@ export default async function HomePage() {
       <section className="section">
         <div className="shell">
           <span className="eyebrow">Content unavailable</span>
-          <h1 style={{ fontSize: 'var(--step-3)', marginTop: '1rem' }}>
-            Portfolio content could not be loaded.
-          </h1>
-          <p className="lead" style={{ marginTop: '0.75rem' }}>
+          <h1 className="mt-4 text-2xl font-semibold">Portfolio content could not be loaded.</h1>
+          <p className="mt-3 text-lg leading-relaxed text-fg-muted">
             The data source did not respond. Please refresh, or check the server logs.
           </p>
         </div>

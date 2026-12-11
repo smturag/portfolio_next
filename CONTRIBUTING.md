@@ -35,11 +35,17 @@ npm run build           # production build must succeed
 - **App Router only.** Everything lives under `src/app`. Prefer server
   components; add `'use client'` only when a component needs state, effects or
   browser APIs.
-- **Styling is CSS Modules plus design tokens.** Every colour, radius, shadow
-  and font comes from a custom property declared in `src/app/globals.css`. Do
-  not hard-code hex values in a component, and do not add a CSS framework.
-- **No inline style objects for layout or colour.** Use a `.module.css` file
-  next to the component.
+- **Styling is Tailwind CSS v4 on top of design tokens.** Use the semantic
+  utilities — `bg-surface`, `text-fg-muted`, `border-line`, `text-accent-text`
+  — never a raw hex and never a Tailwind palette colour such as `slate-800`.
+  The scales live in `src/app/globals.css`.
+- **No `dark:` variants.** The theme swaps the variables the utilities point
+  at, so one class is already correct in both themes. If you find yourself
+  reaching for `dark:`, the token you want is probably missing.
+- **A new shared pattern goes in `@layer components`.** A one-off stays as
+  utilities in the component. Don't add `.module.css` files.
+- **Check colour contrast.** Text must pass WCAG AA against its background. The
+  existing steps do; a new colour needs checking.
 - **Both themes matter.** Every change must look correct in dark _and_ light
   theme. Tokens handle this if you use them.
 - **Content lives in `data/portfolio.json`.** Components read it through props;

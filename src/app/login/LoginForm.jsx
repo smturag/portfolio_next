@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Icon from '@/components/ui/Icon';
-import styles from './login.module.css';
 
 export default function LoginForm() {
   const router = useRouter();
@@ -45,28 +44,31 @@ export default function LoginForm() {
   };
 
   return (
-    <div className={styles.page}>
-      <div className={styles.card}>
-        <header className={styles.header}>
-          <span className={styles.badge} aria-hidden="true">
+    <div className="grid min-h-[72svh] place-items-center px-(--gutter) pt-[calc(var(--header-h)+3rem)] pb-16">
+      <div className="flex w-full max-w-md flex-col gap-8 rounded-xl border border-line-strong bg-surface p-[clamp(1.75rem,5vw,2.5rem)] shadow-float">
+        <header className="flex flex-col gap-3">
+          <span
+            className="grid size-10 place-items-center rounded-md border border-accent-line bg-accent-surface text-accent-text"
+            aria-hidden="true"
+          >
             <Icon name="lock" size="1.1rem" />
           </span>
-          <h1 className={styles.title}>Content admin</h1>
-          <p className={styles.subtitle}>
+          <h1 className="text-xl font-semibold">Content admin</h1>
+          <p className="text-xs leading-relaxed text-fg-muted">
             Sign in to edit the portfolio content, upload a new résumé or replace the portrait.
           </p>
         </header>
 
-        <form onSubmit={handleSubmit} className={styles.form} noValidate>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
           {error ? (
-            <p className="notice notice--error" role="alert">
+            <p className="notice notice-error" role="alert">
               <Icon name="alert" size="1rem" />
               {error}
             </p>
           ) : null}
 
-          <div className="field">
-            <label className="field__label" htmlFor="username">
+          <div className="flex flex-col gap-2">
+            <label className="field-label" htmlFor="username">
               Username
             </label>
             <input
@@ -83,8 +85,8 @@ export default function LoginForm() {
             />
           </div>
 
-          <div className="field">
-            <label className="field__label" htmlFor="password">
+          <div className="flex flex-col gap-2">
+            <label className="field-label" htmlFor="password">
               Password
             </label>
             <input
@@ -99,20 +101,18 @@ export default function LoginForm() {
             />
           </div>
 
-          <button
-            type="submit"
-            className="btn btn--primary btn--lg btn--block"
-            disabled={submitting}
-          >
+          <button type="submit" className="btn btn-primary btn-lg w-full" disabled={submitting}>
             {submitting ? 'Signing in…' : 'Sign in'}
             {submitting ? null : <Icon name="arrowRight" />}
           </button>
         </form>
 
-        <footer className={styles.footer}>
-          <p className={styles.hint}>
-            Credentials come from the <code className={styles.code}>ADMIN_USERNAME</code> and{' '}
-            <code className={styles.code}>ADMIN_PASSWORD</code> environment variables.
+        <footer className="flex flex-col gap-3 border-t border-line pt-4 text-2xs">
+          <p className="leading-relaxed text-fg-subtle">
+            Credentials come from the{' '}
+            <code className="font-mono text-[0.95em] text-fg-muted">ADMIN_USERNAME</code> and{' '}
+            <code className="font-mono text-[0.95em] text-fg-muted">ADMIN_PASSWORD</code>{' '}
+            environment variables.
           </p>
           <Link href="/" className="link">
             Back to the portfolio

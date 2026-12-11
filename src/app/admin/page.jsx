@@ -7,7 +7,6 @@ import Field from '@/components/admin/Field';
 import Repeater from '@/components/admin/Repeater';
 import UploadField from '@/components/admin/UploadField';
 import Toggle from '@/components/admin/Toggle';
-import styles from '@/components/admin/Admin.module.css';
 
 const TABS = [
   { id: 'profile', label: 'Profile', icon: 'user' },
@@ -161,12 +160,12 @@ export default function AdminPage() {
   // --- states --------------------------------------------------------------
   if (loadError) {
     return (
-      <div className={`shell ${styles.centered}`}>
-        <p className="notice notice--error">
+      <div className="shell grid min-h-[60svh] place-items-center gap-4 text-center">
+        <p className="notice notice-error">
           <Icon name="alert" size="1rem" />
           {loadError}
         </p>
-        <button type="button" className="btn btn--ghost" onClick={load}>
+        <button type="button" className="btn btn-ghost" onClick={load}>
           <Icon name="refresh" />
           Retry
         </button>
@@ -176,8 +175,11 @@ export default function AdminPage() {
 
   if (!data) {
     return (
-      <div className={`shell ${styles.centered}`}>
-        <span className={styles.spinner} aria-hidden="true" />
+      <div className="shell grid min-h-[60svh] place-items-center gap-4 text-center">
+        <span
+          className="size-8 animate-[spin-loader_0.8s_linear_infinite] rounded-full border-2 border-line-strong border-t-accent"
+          aria-hidden="true"
+        />
         <p className="muted">Loading content…</p>
       </div>
     );
@@ -188,15 +190,16 @@ export default function AdminPage() {
   const socials = site.socials ?? {};
 
   return (
-    <div className={`shell ${styles.page}`}>
-      <header className={styles.topbar}>
-        <div className={styles.topbarText}>
+    <div className="shell pt-[calc(var(--header-h)+2rem)] pb-24">
+      <header className="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-6">
+        <div className="flex flex-col gap-2">
           <span className="eyebrow">Content admin</span>
-          <h1 className={styles.topbarTitle}>Edit the portfolio</h1>
-          <p className={styles.topbarMeta}>
+          <h1 className="text-2xl font-semibold">Edit the portfolio</h1>
+          <p className="inline-flex items-center gap-2 font-mono text-2xs text-fg-subtle">
             {dirty ? (
               <>
-                <span className={styles.dirtyDot} aria-hidden="true" /> Unsaved changes
+                <span className="size-1.5 rounded-full bg-warning" aria-hidden="true" /> Unsaved
+                changes
               </>
             ) : (
               'All changes saved'
@@ -204,28 +207,32 @@ export default function AdminPage() {
           </p>
         </div>
 
-        <div className={styles.topbarActions}>
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            className="btn btn--primary"
+            className="btn btn-primary"
             onClick={save}
             disabled={saving || !dirty}
           >
             <Icon name="save" />
             {saving ? 'Saving…' : 'Save changes'}
           </button>
-          <a href="/" target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+          <a href="/" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
             <Icon name="arrowUpRight" />
             View site
           </a>
-          <button type="button" className="btn btn--quiet" onClick={signOut}>
+          <button type="button" className="btn btn-quiet" onClick={signOut}>
             <Icon name="logout" />
             Sign out
           </button>
         </div>
       </header>
 
-      <div className={styles.tabs} role="tablist" aria-label="Content sections">
+      <div
+        className="my-6 flex [scrollbar-width:none] gap-2 overflow-x-auto pb-2 [&::-webkit-scrollbar]:hidden"
+        role="tablist"
+        aria-label="Content sections"
+      >
         {TABS.map((tab) => (
           <button
             key={tab.id}
@@ -234,12 +241,14 @@ export default function AdminPage() {
             id={`tab-${tab.id}`}
             aria-selected={activeTab === tab.id}
             aria-controls={`panel-${tab.id}`}
-            className={styles.tab}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line-strong bg-surface px-4 py-2 text-xs font-medium whitespace-nowrap text-fg-muted transition-colors duration-150 hover:border-line-bold hover:text-fg aria-selected:border-fg aria-selected:bg-fg aria-selected:text-bg"
             onClick={() => setActiveTab(tab.id)}
           >
             <Icon name={tab.icon} size="0.95rem" />
             {tab.label}
-            {tab.collection ? <span className={styles.tabCount}>{counts[tab.id]}</span> : null}
+            {tab.collection ? (
+              <span className="font-mono text-2xs opacity-70">{counts[tab.id]}</span>
+            ) : null}
           </button>
         ))}
       </div>
@@ -250,15 +259,15 @@ export default function AdminPage() {
           id="panel-profile"
           role="tabpanel"
           aria-labelledby="tab-profile"
-          className={styles.panel}
+          className="flex flex-col gap-6"
         >
-          <div className={styles.group}>
-            <header className={styles.groupHeader}>
-              <h2 className={styles.groupTitle}>
+          <div className="flex flex-col items-stretch gap-4 rounded-lg border border-line bg-surface p-[clamp(1.25rem,3vw,1.75rem)]">
+            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+              <h2 className="inline-flex items-center gap-2 text-lg font-medium [&_svg]:text-accent-text">
                 <Icon name="file" size="1rem" />
                 Documents & portrait
               </h2>
-              <p className={styles.groupHint}>
+              <p className="text-xs text-fg-subtle">
                 Uploading replaces the live file immediately — no save needed.
               </p>
             </header>
@@ -285,15 +294,15 @@ export default function AdminPage() {
             />
           </div>
 
-          <div className={styles.group}>
-            <header className={styles.groupHeader}>
-              <h2 className={styles.groupTitle}>
+          <div className="flex flex-col items-stretch gap-4 rounded-lg border border-line bg-surface p-[clamp(1.25rem,3vw,1.75rem)]">
+            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+              <h2 className="inline-flex items-center gap-2 text-lg font-medium [&_svg]:text-accent-text">
                 <Icon name="user" size="1rem" />
                 Details
               </h2>
             </header>
 
-            <div className={styles.rows2}>
+            <div className="grid gap-4 md:grid-cols-2">
               <Field
                 label="Full name"
                 value={personal.name}
@@ -350,18 +359,18 @@ export default function AdminPage() {
           id="panel-site"
           role="tabpanel"
           aria-labelledby="tab-site"
-          className={styles.panel}
+          className="flex flex-col gap-6"
         >
-          <div className={styles.group}>
-            <header className={styles.groupHeader}>
-              <h2 className={styles.groupTitle}>
+          <div className="flex flex-col items-stretch gap-4 rounded-lg border border-line bg-surface p-[clamp(1.25rem,3vw,1.75rem)]">
+            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+              <h2 className="inline-flex items-center gap-2 text-lg font-medium [&_svg]:text-accent-text">
                 <Icon name="settings" size="1rem" />
                 Section headings
               </h2>
-              <p className={styles.groupHint}>The eyebrow and title above each section.</p>
+              <p className="text-xs text-fg-subtle">The eyebrow and title above each section.</p>
             </header>
 
-            <div className={styles.rows2}>
+            <div className="grid gap-4 md:grid-cols-2">
               <Field
                 label="Brand name"
                 value={site.brandName}
@@ -421,16 +430,16 @@ export default function AdminPage() {
             />
           </div>
 
-          <div className={styles.group}>
-            <header className={styles.groupHeader}>
-              <h2 className={styles.groupTitle}>
+          <div className="flex flex-col items-stretch gap-4 rounded-lg border border-line bg-surface p-[clamp(1.25rem,3vw,1.75rem)]">
+            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+              <h2 className="inline-flex items-center gap-2 text-lg font-medium [&_svg]:text-accent-text">
                 <Icon name="globe" size="1rem" />
                 Social links
               </h2>
-              <p className={styles.groupHint}>Leave a field empty to hide that link.</p>
+              <p className="text-xs text-fg-subtle">Leave a field empty to hide that link.</p>
             </header>
 
-            <div className={styles.rows2}>
+            <div className="grid gap-4 md:grid-cols-2">
               {['github', 'linkedin', 'facebook', 'twitter'].map((network) => (
                 <Field
                   key={network}
@@ -452,11 +461,11 @@ export default function AdminPage() {
           id="panel-services"
           role="tabpanel"
           aria-labelledby="tab-services"
-          className={styles.panel}
+          className="flex flex-col gap-6"
         >
-          <div className={styles.group}>
-            <header className={styles.groupHeader}>
-              <h2 className={styles.groupTitle}>
+          <div className="flex flex-col items-stretch gap-4 rounded-lg border border-line bg-surface p-[clamp(1.25rem,3vw,1.75rem)]">
+            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+              <h2 className="inline-flex items-center gap-2 text-lg font-medium [&_svg]:text-accent-text">
                 <Icon name="layers" size="1rem" />
                 Services
               </h2>
@@ -471,7 +480,7 @@ export default function AdminPage() {
               emptyLabel="No services yet."
               renderItem={(item, patch) => (
                 <>
-                  <div className={styles.rows2}>
+                  <div className="grid gap-4 md:grid-cols-2">
                     <Field label="Title" value={item.title} onChange={(v) => patch({ title: v })} />
                     <Field
                       label="Icon keyword"
@@ -500,15 +509,15 @@ export default function AdminPage() {
           id="panel-experience"
           role="tabpanel"
           aria-labelledby="tab-experience"
-          className={styles.panel}
+          className="flex flex-col gap-6"
         >
-          <div className={styles.group}>
-            <header className={styles.groupHeader}>
-              <h2 className={styles.groupTitle}>
+          <div className="flex flex-col items-stretch gap-4 rounded-lg border border-line bg-surface p-[clamp(1.25rem,3vw,1.75rem)]">
+            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+              <h2 className="inline-flex items-center gap-2 text-lg font-medium [&_svg]:text-accent-text">
                 <Icon name="briefcase" size="1rem" />
                 Work experience
               </h2>
-              <p className={styles.groupHint}>Listed newest first on the site.</p>
+              <p className="text-xs text-fg-subtle">Listed newest first on the site.</p>
             </header>
 
             <Repeater
@@ -530,7 +539,7 @@ export default function AdminPage() {
               emptyLabel="No roles yet."
               renderItem={(item, patch) => (
                 <>
-                  <div className={styles.rows2}>
+                  <div className="grid gap-4 md:grid-cols-2">
                     <Field
                       label="Job title"
                       value={item.title}
@@ -605,11 +614,11 @@ export default function AdminPage() {
           id="panel-education"
           role="tabpanel"
           aria-labelledby="tab-education"
-          className={styles.panel}
+          className="flex flex-col gap-6"
         >
-          <div className={styles.group}>
-            <header className={styles.groupHeader}>
-              <h2 className={styles.groupTitle}>
+          <div className="flex flex-col items-stretch gap-4 rounded-lg border border-line bg-surface p-[clamp(1.25rem,3vw,1.75rem)]">
+            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+              <h2 className="inline-flex items-center gap-2 text-lg font-medium [&_svg]:text-accent-text">
                 <Icon name="graduation" size="1rem" />
                 Education
               </h2>
@@ -629,7 +638,7 @@ export default function AdminPage() {
               addLabel="Add an entry"
               emptyLabel="No education entries yet."
               renderItem={(item, patch) => (
-                <div className={styles.rows2}>
+                <div className="grid gap-4 md:grid-cols-2">
                   <Field
                     label="Qualification"
                     value={item.background}
@@ -659,15 +668,17 @@ export default function AdminPage() {
           id="panel-skills"
           role="tabpanel"
           aria-labelledby="tab-skills"
-          className={styles.panel}
+          className="flex flex-col gap-6"
         >
-          <div className={styles.group}>
-            <header className={styles.groupHeader}>
-              <h2 className={styles.groupTitle}>
+          <div className="flex flex-col items-stretch gap-4 rounded-lg border border-line bg-surface p-[clamp(1.25rem,3vw,1.75rem)]">
+            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+              <h2 className="inline-flex items-center gap-2 text-lg font-medium [&_svg]:text-accent-text">
                 <Icon name="terminal" size="1rem" />
                 Technical stack
               </h2>
-              <p className={styles.groupHint}>Also feeds the scrolling strip under the hero.</p>
+              <p className="text-xs text-fg-subtle">
+                Also feeds the scrolling strip under the hero.
+              </p>
             </header>
 
             <Repeater
@@ -683,7 +694,7 @@ export default function AdminPage() {
               addLabel="Add a technology"
               emptyLabel="No technologies yet."
               renderItem={(item, patch) => (
-                <div className={styles.rows3}>
+                <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr_1fr]">
                   <Field
                     label="Technology"
                     value={item.name}
@@ -715,15 +726,15 @@ export default function AdminPage() {
           id="panel-projects"
           role="tabpanel"
           aria-labelledby="tab-projects"
-          className={styles.panel}
+          className="flex flex-col gap-6"
         >
-          <div className={styles.group}>
-            <header className={styles.groupHeader}>
-              <h2 className={styles.groupTitle}>
+          <div className="flex flex-col items-stretch gap-4 rounded-lg border border-line bg-surface p-[clamp(1.25rem,3vw,1.75rem)]">
+            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+              <h2 className="inline-flex items-center gap-2 text-lg font-medium [&_svg]:text-accent-text">
                 <Icon name="globe" size="1rem" />
                 Projects
               </h2>
-              <p className={styles.groupHint}>
+              <p className="text-xs text-fg-subtle">
                 The first published project is the featured card. Drafts stay hidden.
               </p>
             </header>
@@ -756,7 +767,7 @@ export default function AdminPage() {
                     onChange={(on) => patch({ draft: !on })}
                   />
 
-                  <div className={styles.rows2}>
+                  <div className="grid gap-4 md:grid-cols-2">
                     <Field label="Title" value={item.title} onChange={(v) => patch({ title: v })} />
                     <Field
                       label="Live URL"
@@ -799,7 +810,7 @@ export default function AdminPage() {
 
       {status ? (
         <p
-          className={`notice notice--${status.type} ${styles.toast}`}
+          className={`notice notice-${status.type} fixed bottom-6 left-1/2 z-120 max-w-[min(32rem,calc(100vw-2rem))] -translate-x-1/2 shadow-float`}
           role={status.type === 'error' ? 'alert' : 'status'}
         >
           <Icon name={status.type === 'error' ? 'alert' : 'check'} size="1rem" />

@@ -2,12 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import Icon from '@/components/ui/Icon';
-import styles from './ThemeToggle.module.css';
 
 /**
  * Switches between the dark and light palettes and remembers the choice.
- * The initial value is already on <html> courtesy of ThemeScript, so this
- * component only has to read it back after mounting.
+ * ThemeScript has already put the initial value on <html>, so this only has
+ * to read it back after mounting.
  */
 export default function ThemeToggle() {
   const [theme, setTheme] = useState(null);
@@ -31,11 +30,11 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className={styles.toggle}
       aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
       title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
+      className="grid size-9 place-items-center rounded-sm border border-line-strong bg-surface text-fg-muted transition-[background-color,border-color,color,rotate] duration-150 ease-brand hover:rotate-[-18deg] hover:border-line-bold hover:bg-surface-hover hover:text-accent-text"
     >
-      {/* Rendered only after mount so the icon always matches the real theme. */}
+      {/* Rendered only after mount, so the icon always matches the real theme. */}
       {theme ? <Icon name={theme === 'dark' ? 'sun' : 'moon'} size="1.1rem" /> : null}
     </button>
   );

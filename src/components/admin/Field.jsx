@@ -31,16 +31,16 @@ export default function Field({
   };
 
   return (
-    <div className="field">
-      <label className="field__label" htmlFor={id}>
+    <div className="flex flex-col gap-2">
+      <label className="field-label" htmlFor={id}>
         {label}
       </label>
       {multiline ? (
-        <textarea {...shared} rows={rows} />
+        <textarea {...shared} rows={rows} className="input min-h-28 resize-y leading-relaxed" />
       ) : (
         <input {...shared} type={type} list={list} />
       )}
-      {hint ? <p className="field__hint">{hint}</p> : null}
+      {hint ? <p className="text-xs text-fg-subtle">{hint}</p> : null}
     </div>
   );
 }

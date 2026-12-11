@@ -2,7 +2,6 @@
 
 import { useRef, useState } from 'react';
 import Icon from '@/components/ui/Icon';
-import styles from './Admin.module.css';
 
 /**
  * Uploads one file to /api/upload and reports the stored URL back. Also shows
@@ -49,28 +48,30 @@ export default function UploadField({
   };
 
   return (
-    <div className="field">
-      <span className="field__label">{label}</span>
+    <div className="flex flex-col gap-2">
+      <span className="field-label">{label}</span>
 
-      <div className={styles.upload}>
-        <span className={styles.uploadPreview}>
+      <div className="flex flex-wrap items-center gap-4 rounded-md border border-dashed border-line-bold bg-bg-subtle p-4">
+        <span className="grid size-18 shrink-0 place-items-center overflow-hidden rounded-sm border border-line bg-surface text-fg-subtle">
           {value && preview === 'image' ? (
-            // Arbitrary user-supplied URL — plain <img> avoids the optimizer's
-            // host allowlist for files that have only just been uploaded.
+            // An arbitrary user-supplied URL — a plain <img> avoids the
+            // optimizer's host allowlist for a file just uploaded.
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={value} alt="" />
+            <img src={value} alt="" className="size-full object-cover" />
           ) : (
             <Icon name={preview === 'image' ? 'image' : 'file'} size="1.25rem" />
           )}
         </span>
 
-        <div className={styles.uploadBody}>
-          <p className={styles.uploadMeta}>{value || 'No file set'}</p>
+        <div className="flex min-w-0 flex-1 basis-56 flex-col gap-2">
+          <p className="font-mono text-2xs [overflow-wrap:anywhere] text-fg-subtle">
+            {value || 'No file set'}
+          </p>
 
-          <div className={styles.uploadActions}>
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              className="btn btn--ghost"
+              className="btn btn-ghost"
               onClick={() => inputRef.current?.click()}
               disabled={busy}
             >
@@ -79,7 +80,7 @@ export default function UploadField({
             </button>
 
             {value ? (
-              <a href={value} target="_blank" rel="noopener noreferrer" className="btn btn--quiet">
+              <a href={value} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">
                 <Icon name="arrowUpRight" />
                 Open
               </a>
@@ -91,14 +92,14 @@ export default function UploadField({
             type="file"
             accept={accept}
             onChange={handleFile}
-            className={styles.fileInput}
             tabIndex={-1}
             aria-hidden="true"
+            className="pointer-events-none absolute size-px opacity-0"
           />
         </div>
       </div>
 
-      {hint ? <p className="field__hint">{hint}</p> : null}
+      {hint ? <p className="text-xs text-fg-subtle">{hint}</p> : null}
     </div>
   );
 }

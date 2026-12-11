@@ -1,11 +1,13 @@
 'use client';
 
 import Icon from '@/components/ui/Icon';
-import styles from './Admin.module.css';
+
+const iconBtn =
+  'grid size-8 place-items-center rounded-sm border border-line-strong bg-surface text-fg-muted transition-colors duration-150 enabled:hover:border-line-bold enabled:hover:text-fg disabled:cursor-not-allowed disabled:opacity-40';
 
 /**
  * Generic list editor: renders one block per item and handles adding,
- * removing and reordering. `renderItem(item, update)` receives the item and a
+ * removing and reordering. `renderItem(item, patch)` receives the item and a
  * setter that patches just that item.
  *
  * @param {object[]} items       the collection being edited
@@ -25,8 +27,7 @@ export default function Repeater({
   confirmRemove = true,
 }) {
   const patch = (index) => (changes) => {
-    const next = items.map((item, i) => (i === index ? { ...item, ...changes } : item));
-    onChange(next);
+    onChange(items.map((item, i) => (i === index ? { ...item, ...changes } : item)));
   };
 
   const move = (index, direction) => {
@@ -44,36 +45,41 @@ export default function Repeater({
     onChange(items.filter((_, i) => i !== index));
   };
 
-  const add = () => onChange([...items, createItem(items.length)]);
-
   return (
     <>
       {items.length === 0 ? (
-        <p className={styles.empty}>{emptyLabel}</p>
+        <p className="rounded-md border border-dashed border-line-strong p-8 text-center text-xs text-fg-subtle">
+          {emptyLabel}
+        </p>
       ) : (
-        <div className={styles.items}>
+        <div className="flex flex-col gap-4">
           {items.map((item, index) => (
-            <section key={item.id ?? index} className={styles.item}>
-              <header className={styles.itemBar}>
-                <h3 className={styles.itemTitle}>
+            <section
+              key={item.id ?? index}
+              className="flex flex-col gap-4 rounded-md border border-line bg-bg-subtle p-4"
+            >
+              <header className="flex items-center justify-between gap-3">
+                <h3 className="inline-flex min-w-0 items-baseline gap-2.5 font-mono text-2xs tracking-[0.06em] text-fg-subtle uppercase">
                   <span>{String(index + 1).padStart(2, '0')}</span>
-                  <span className={styles.itemName}>{itemLabel(item, index) || '—'}</span>
+                  <span className="truncate font-sans text-xs tracking-normal text-fg normal-case">
+                    {itemLabel(item, index) || '—'}
+                  </span>
                 </h3>
 
-                <div className={styles.itemTools}>
+                <div className="flex shrink-0 gap-1">
                   <button
                     type="button"
-                    className={styles.iconBtn}
+                    className={iconBtn}
                     onClick={() => move(index, -1)}
                     disabled={index === 0}
                     aria-label="Move up"
                     title="Move up"
                   >
-                    <Icon name="arrowDown" size="0.9rem" className={styles.flip} />
+                    <Icon name="arrowDown" size="0.9rem" className="rotate-180" />
                   </button>
                   <button
                     type="button"
-                    className={styles.iconBtn}
+                    className={iconBtn}
                     onClick={() => move(index, 1)}
                     disabled={index === items.length - 1}
                     aria-label="Move down"
@@ -83,7 +89,7 @@ export default function Repeater({
                   </button>
                   <button
                     type="button"
-                    className={`${styles.iconBtn} ${styles.iconBtnDanger}`}
+                    className={`${iconBtn} enabled:hover:border-danger enabled:hover:bg-danger-surface enabled:hover:text-danger`}
                     onClick={() => remove(index)}
                     aria-label="Delete"
                     title="Delete"
@@ -99,7 +105,11 @@ export default function Repeater({
         </div>
       )}
 
-      <button type="button" className="btn btn--ghost" onClick={add}>
+      <button
+        type="button"
+        className="btn btn-ghost self-start"
+        onClick={() => onChange([...items, createItem(items.length)])}
+      >
         <Icon name="plus" />
         {addLabel}
       </button>

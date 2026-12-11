@@ -89,8 +89,8 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0b' },
-    { media: '(prefers-color-scheme: light)', color: '#faf9f7' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0c' },
+    { media: '(prefers-color-scheme: light)', color: '#fcfcfd' },
   ],
 };
 
@@ -109,7 +109,10 @@ export default async function RootLayout({ children }) {
         <ThemeScript />
       </head>
       <body>
-        <a href="#main" className="visually-hidden">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-200 focus:rounded-sm focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
+        >
           Skip to main content
         </a>
 
